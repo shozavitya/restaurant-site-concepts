@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Віктор і Я — ресторан і караоке у Червонограді</title>
+<meta name="description" content="Сімейний ресторан «Віктор і Я»: авторське меню та шоу-подача, бенкетні зали, бізнес-ланчі, організація свят. вул. Грушевського, 5.">
+<meta name="theme-color" content="#0A1119">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Commissioner:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="vy-progress" aria-hidden="true"></div>
+<canvas id="vy-snow" aria-hidden="true"></canvas>
+
+<header class="vy-head">
+  <a class="vy-logo" href="index.html" aria-label="Віктор і Я — на головну">
+    <b>Віктор <i>і</i> Я</b>
+    <span>Ресторан • Караоке</span>
+  </a>
+
+  <nav class="vy-nav" id="vyNav">
+    <a href="index.html" class="is-here" aria-current="page">Головна</a>
+    <a href="menu.html">Меню</a>
+    <a href="gallery.html">Галерея</a>
+    <a href="events.html">Свята</a>
+    <a href="contacts.html">Контакти</a>
+  </nav>
+
+  <div class="vy-head-side">
+    <a class="vy-btn vy-btn--neon" href="tel:+380994496938">Подзвонити</a>
+    <button class="vy-burger" id="vyBurger" aria-label="Меню сайту" aria-expanded="false" aria-controls="vyNav">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+<section class="vy-hero" id="top">
+  <div class="vy-hero-media">
+    <video data-vy-film muted loop playsinline autoplay preload="auto"
+           poster="assets/img/poster-hero.webp" aria-hidden="true">
+      <source src="assets/video/hero.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <div class="vy-hero-in">
+    <p class="vy-eyebrow">Сімейний ресторан • Червоноград</p>
+    <h1 class="vy-display" data-vy-letters>Віктор <em>і</em> Я</h1>
+    <p class="vy-hero-sub vy-lead">Неон над входом, велика зала під свято і кухня, яка подає страву як виставу.</p>
+
+    <div class="vy-hero-acts">
+      <a class="vy-btn" href="#bron">Забронювати стіл</a>
+      <a class="vy-btn vy-btn--ghost" href="menu.html">Подивитись меню</a>
+    </div>
+
+    <div class="vy-hero-facts">
+      <div><b>Вт – Нд</b><span>12:00 – 22:00</span></div>
+      <div><b>Грушевського, 5</b><span>Червоноград</span></div>
+      <div><b>Бенкетні зали</b><span>свята під ключ</span></div>
+      <div><b>Караоке</b><span>до пізнього вечора</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="vy-ticker" aria-hidden="true">
+  <div class="vy-ticker-run">
+    <b>Авторське меню</b><b>Шоу-подача</b><b>Бенкетні зали</b><b>Бізнес-ланчі</b><b>Організація свят</b><b>Караоке</b><b>Дитячі свята</b><b>Сімейні вихідні</b>
+    <b>Авторське меню</b><b>Шоу-подача</b><b>Бенкетні зали</b><b>Бізнес-ланчі</b><b>Організація свят</b><b>Караоке</b><b>Дитячі свята</b><b>Сімейні вихідні</b>
+  </div>
+</div>
+
+<section class="vy-sect vy-sect--light" id="pro">
+  <div class="vy-wrap">
+    <div class="vy-about">
+      <div class="vy-rise">
+        <p class="vy-eyebrow">Про заклад</p>
+        <h2 class="vy-h2">Сімейний ресторан, у якому<br>святкують по-справжньому</h2>
+        <div class="vy-about-text">
+          <p>«Віктор і Я» стоїть на Грушевського під червоним неоном, який у Червонограді знають без адреси.</p>
+          <p>Усередині — великі зали з люстрами й колонами: у буднє тут обідають, у вихідні накривають довгий стіл на все товариство. Весілля, хрестини, дні народження, корпоратив, дівич-вечір — зала перевдягається під привід.</p>
+          <p>Кухня тримається авторського меню: дорадо з хрусткою скоринкою, бурата з хамоном, подача на вогні просто біля столу. Для дітей — своя подача й розваги, щоб батьки встигли повечеряти спокійно.</p>
+        </div>
+      </div>
+
+      <div class="vy-collage vy-rise" style="--vy-delay:120ms">
+        <figure><img src="assets/img/zala-bankett.webp" alt="Велика зала з люстрами" loading="lazy" decoding="async"></figure>
+        <figure><img src="assets/img/sq/dorado.webp" alt="Дорадо на дерев'яній дошці" loading="lazy" decoding="async"></figure>
+        <figure><img src="assets/img/sq/karaoke.webp" alt="Неоновий напис караоке" loading="lazy" decoding="async"></figure>
+      </div>
+    </div>
+
+    <dl class="vy-facts vy-rise">
+      <div class="vy-fact"><dt>Вт – Нд</dt><dd>12:00 – 22:00</dd></div>
+      <div class="vy-fact"><dt>Зали</dt><dd>бенкетні, під свято</dd></div>
+      <div class="vy-fact"><dt>Кухня</dt><dd>авторська, з шоу-подачею</dd></div>
+      <div class="vy-fact"><dt>Будні</dt><dd>бізнес-ланчі</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="vy-band">
+  <video data-vy-film muted loop playsinline preload="none"
+         poster="assets/img/poster-stravy.webp" aria-hidden="true">
+    <source src="assets/video/stravy.mp4" type="video/mp4">
+  </video>
+  <div>
+    <blockquote>Рівень смаку&nbsp;— <em>неосяжний</em></blockquote>
+    <cite>так про заклад пишуть самі господарі</cite>
+  </div>
+</section>
+
+<section class="vy-sect vy-sect--light" id="stravy">
+  <div class="vy-wrap">
+    <div class="vy-head-row vy-rise">
+      <div>
+        <p class="vy-eyebrow">Кухня</p>
+        <h2 class="vy-h2">Кілька страв із меню</h2>
+      </div>
+      <a class="vy-btn vy-btn--dark" href="menu.html">Усе меню</a>
+    </div>
+
+    <div class="vy-menu vy-rise">
+
+      <article class="vy-dish" data-vy-tag="salaty">
+        <div class="vy-dish-pic">
+          <img src="assets/img/burata.webp" alt="Салат з буратою та хамоном" loading="lazy" decoding="async">
+        </div>
+        <div class="vy-dish-body">
+          <h3 class="vy-h3">Салат з буратою та хамоном</h3>
+          <p>Подається з в'яленими помідорами, міксом зелені та помідорами чері, томленими у спеціальному соусі.</p>
+          <div class="vy-dish-kind">салати</div>
+        </div>
+      </article>
+
+      <article class="vy-dish" data-vy-tag="haryachi">
+        <div class="vy-dish-pic">
+          <img src="assets/img/dorado.webp" alt="Дорадо" loading="lazy" decoding="async">
+        </div>
+        <div class="vy-dish-body">
+          <h3 class="vy-h3">Дорадо</h3>
+          <p>Ніжна всередині, з хрусткою скоринкою, ароматом лимона і трав. Тільки свіжі інгредієнти.</p>
+          <div class="vy-dish-kind">гарячі страви</div>
+        </div>
+      </article>
+
+      <article class="vy-dish" data-vy-tag="haryachi">
+        <div class="vy-dish-pic">
+          <img src="assets/img/vohon.webp" alt="Подача на вогні" loading="lazy" decoding="async">
+        </div>
+        <div class="vy-dish-body">
+          <h3 class="vy-h3">Подача на вогні</h3>
+          <p>Та сама шоу-подача: страву завершують просто перед вами, за столом.</p>
+          <div class="vy-dish-kind">гарячі страви</div>
+        </div>
+      </article>
+
+      <article class="vy-dish" data-vy-tag="haryachi">
+        <div class="vy-dish-pic">
+          <img src="assets/img/podacha.webp" alt="Авторська подача" loading="lazy" decoding="async">
+        </div>
+        <div class="vy-dish-body">
+          <h3 class="vy-h3">Авторська подача</h3>
+          <p>Кухня подає страву так, що її хочеться спершу сфотографувати.</p>
+          <div class="vy-dish-kind">гарячі страви</div>
+        </div>
+      </article>
+
+      <article class="vy-dish" data-vy-tag="zakusky">
+        <div class="vy-dish-pic">
+          <img src="assets/img/brusketty.webp" alt="Брускети-асорті" loading="lazy" decoding="async">
+        </div>
+        <div class="vy-dish-body">
+          <h3 class="vy-h3">Брускети-асорті</h3>
+          <p>Авокадо, хамон, лосось і паштет — чотири смаки на одній дошці.</p>
+          <div class="vy-dish-kind">закуски</div>
+        </div>
+      </article>
+
+      <article class="vy-dish" data-vy-tag="zakusky">
+        <div class="vy-dish-pic">
+          <img src="assets/img/ustrytsi.webp" alt="Устриці" loading="lazy" decoding="async">
+        </div>
+        <div class="vy-dish-body">
+          <h3 class="vy-h3">Устриці</h3>
+          <p>Подаються на льоду з лимоном.</p>
+          <div class="vy-dish-kind">закуски</div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="vy-sect vy-sect--dark" id="svyata">
+  <div class="vy-wrap">
+    <div class="vy-head-row vy-rise">
+      <div>
+        <p class="vy-eyebrow">Свята</p>
+        <h2 class="vy-h2">Привід знайдеться</h2>
+      </div>
+      <a class="vy-btn vy-btn--ghost" href="events.html">Про бенкети</a>
+    </div>
+
+    <div class="vy-occ vy-rise">
+      <article class="vy-occ-card">
+        <img src="assets/img/bankett-vesillya.webp" alt="Зала у весільному оформленні" loading="lazy" decoding="async">
+        <div><span>до 100+ гостей</span><h3 class="vy-h3">Весілля</h3>
+          <p>Велика зала, оформлення, довгий стіл і кухня, яка встигає на всіх.</p></div>
+      </article>
+      <article class="vy-occ-card">
+        <img src="assets/img/bankett-kulky.webp" alt="Стіл до дня народження з кульками" loading="lazy" decoding="async">
+        <div><span>будь-який вік</span><h3 class="vy-h3">День народження</h3>
+          <p>Від тихої вечері вдвох до зали з кульками, тортом і караоке.</p></div>
+      </article>
+      <article class="vy-occ-card">
+        <img src="assets/img/bankett-rozhevyi.webp" alt="Зала у пудровому оформленні" loading="lazy" decoding="async">
+        <div><span>дівич-вечір</span><h3 class="vy-h3">Дівич-бранч</h3>
+          <p>Пудрове оформлення, фуршет, фотозона — і цілий вечір тільки свої.</p></div>
+      </article>
+      <article class="vy-occ-card">
+        <img src="assets/img/vedmedyk.webp" alt="Ведмедик на дитячому святі" loading="lazy" decoding="async">
+        <div><span>для найменших</span><h3 class="vy-h3">Дитяче свято</h3>
+          <p>Своя подача, аніматор і простір, де дітям можна бути дітьми.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="vy-sect vy-sect--deep" id="galereya" data-vy-group="gal">
+  <div class="vy-wrap">
+    <div class="vy-head-row vy-rise">
+      <div>
+        <p class="vy-eyebrow">Галерея</p>
+        <h2 class="vy-h2">Як у нас виглядає вечір</h2>
+      </div>
+      <a class="vy-btn vy-btn--ghost" href="gallery.html">Уся галерея</a>
+    </div>
+
+    <div class="vy-grid vy-rise">
+
+      <figure class="vy-tile" tabindex="0" role="button" data-vy-tag="fasad"
+              data-vy-name="Неон над входом" data-vy-kind="фасад" data-vy-full="assets/img/fasad.webp">
+        <img src="assets/img/sq/fasad.webp" alt="Неон над входом" loading="lazy" decoding="async" width="860" height="860">
+        <figcaption class="vy-tile-cap"><b>Неон над входом</b><span>фасад</span></figcaption>
+      </figure>
+
+      <figure class="vy-tile" tabindex="0" role="button" data-vy-tag="interier"
+              data-vy-name="Велика зала" data-vy-kind="інтер'єр" data-vy-full="assets/img/zala-bankett.webp">
+        <img src="assets/img/sq/zala-bankett.webp" alt="Велика зала" loading="lazy" decoding="async" width="860" height="860">
+        <figcaption class="vy-tile-cap"><b>Велика зала</b><span>інтер'єр</span></figcaption>
+      </figure>
+
+      <figure class="vy-tile" tabindex="0" role="button" data-vy-tag="bankett"
+              data-vy-name="Весільне оформлення" data-vy-kind="бенкети" data-vy-full="assets/img/bankett-vesillya.webp">
+        <img src="assets/img/sq/bankett-vesillya.webp" alt="Весільне оформлення" loading="lazy" decoding="async" width="860" height="860">
+        <figcaption class="vy-tile-cap"><b>Весільне оформлення</b><span>бенкети</span></figcaption>
+      </figure>
+
+      <figure class="vy-tile" tabindex="0" role="button" data-vy-tag="stravy"
+              data-vy-name="Дорадо на дошці" data-vy-kind="страви" data-vy-full="assets/img/dorado.webp">
+        <img src="assets/img/sq/dorado.webp" alt="Дорадо на дошці" loading="lazy" decoding="async" width="860" height="860">
+        <figcaption class="vy-tile-cap"><b>Дорадо на дошці</b><span>страви</span></figcaption>
+      </figure>
+
+      <figure class="vy-tile" tabindex="0" role="button" data-vy-tag="karaoke"
+              data-vy-name="Неон, під яким співають" data-vy-kind="караоке" data-vy-full="assets/img/karaoke.webp">
+        <img src="assets/img/sq/karaoke.webp" alt="Неон, під яким співають" loading="lazy" decoding="async" width="860" height="860">
+        <figcaption class="vy-tile-cap"><b>Неон, під яким співають</b><span>караоке</span></figcaption>
+      </figure>
+
+      <figure class="vy-tile" tabindex="0" role="button" data-vy-tag="svyata"
+              data-vy-name="Ялинка у залі" data-vy-kind="свята" data-vy-full="assets/img/yalynka.webp">
+        <img src="assets/img/sq/yalynka.webp" alt="Ялинка у залі" loading="lazy" decoding="async" width="860" height="860">
+        <figcaption class="vy-tile-cap"><b>Ялинка у залі</b><span>свята</span></figcaption>
+      </figure>
+
+      <figure class="vy-tile" tabindex="0" role="button" data-vy-tag="stravy"
+              data-vy-name="Подача на вогні" data-vy-kind="страви" data-vy-full="assets/img/vohon.webp">
+        <img src="assets/img/sq/vohon.webp" alt="Подача на вогні" loading="lazy" decoding="async" width="860" height="860">
+        <figcaption class="vy-tile-cap"><b>Подача на вогні</b><span>страви</span></figcaption>
+      </figure>
+
+      <figure class="vy-tile" tabindex="0" role="button" data-vy-tag="detali"
+              data-vy-name="Зустріч за столом" data-vy-kind="деталі" data-vy-full="assets/img/podruhy.webp">
+        <img src="assets/img/sq/podruhy.webp" alt="Зустріч за столом" loading="lazy" decoding="async" width="860" height="860">
+        <figcaption class="vy-tile-cap"><b>Зустріч за столом</b><span>деталі</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="vy-sect vy-sect--dark" id="bron">
+  <div class="vy-wrap">
+    <div class="vy-head-row vy-rise">
+      <div>
+        <p class="vy-eyebrow">Бронювання</p>
+        <h2 class="vy-h2">Залишити столик за собою</h2>
+      </div>
+      <a class="vy-btn vy-btn--neon" href="tel:+380994496938">+380 99 449 69 38</a>
+    </div>
+    <div class="vy-rise">
+
+    <form class="vy-form" id="vyForm" novalidate>
+      <div class="vy-field">
+        <label for="vyName">Ім'я</label>
+        <input id="vyName" name="name" type="text" required autocomplete="name" placeholder="Як до вас звертатись">
+        <em>Напишіть, будь ласка, ім'я</em>
+      </div>
+      <div class="vy-field">
+        <label for="vyPhone">Телефон</label>
+        <input id="vyPhone" name="phone" type="tel" required autocomplete="tel" placeholder="+380 __ ___ __ __">
+        <em>Потрібен номер для підтвердження</em>
+      </div>
+      <div class="vy-field">
+        <label for="vyDate">Дата</label>
+        <input id="vyDate" name="date" type="date" required>
+        <em>Оберіть дату</em>
+      </div>
+      <div class="vy-field">
+        <label for="vyTime">Час</label>
+        <select id="vyTime" name="time">
+          <option>12:00</option>
+          <option>13:00</option>
+          <option>14:00</option>
+          <option>15:00</option>
+          <option>16:00</option>
+          <option>17:00</option>
+          <option>18:00</option>
+          <option selected>19:00</option>
+          <option>20:00</option>
+          <option>21:00</option>
+        </select>
+      </div>
+      <div class="vy-field">
+        <label for="vyGuests">Гостей</label>
+        <select id="vyGuests" name="guests">
+          <option>1</option>
+          <option selected>2</option>
+          <option>3</option>
+          <option>4</option>
+          <option>5</option>
+          <option>6</option>
+          <option>8</option>
+          <option>10</option>
+          <option>12</option>
+          <option>15+</option>
+        </select>
+      </div>
+      <div class="vy-field">
+        <label for="vyReason">Привід</label>
+        <select id="vyReason" name="reason">
+          <option>Вечеря</option>
+          <option>День народження</option>
+          <option>Бенкет</option>
+          <option>Бізнес-ланч</option>
+          <option>Сімейні вихідні</option>
+          <option>Караоке</option>
+        </select>
+      </div>
+      <div class="vy-field vy-field--wide">
+        <label for="vyNote">Побажання</label>
+        <textarea id="vyNote" name="note" placeholder="Столик біля вікна, дитячий стільчик, торт — напишіть, що врахувати"></textarea>
+      </div>
+      <div class="vy-form-foot">
+        <button class="vy-btn" type="submit">Надіслати заявку</button>
+        <p>Форма нічого не надсилає: сторінка працює без сервера. Щоб забронювати напевно — зателефонуйте.</p>
+      </div>
+    </form>
+
+    <div class="vy-done" id="vyDone">
+      <h3 class="vy-h3">Заявку складено</h3>
+      <p id="vyDoneLine"></p>
+      <p>Але надіслати її нікуди: це локальний макет. Наберіть <a href="tel:+380994496938">+380 99 449 69 38</a> — і столик ваш.</p>
+      <button type="button" id="vyAgain">Скласти ще раз</button>
+    </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div class="vy-light" id="vyLight" role="dialog" aria-modal="true" aria-label="Перегляд знімка">
+  <button class="vy-light-close" id="vyLightClose" aria-label="Закрити">✕</button>
+  <button class="vy-light-nav vy-light-prev" id="vyLightPrev" aria-label="Попередній">‹</button>
+  <button class="vy-light-nav vy-light-next" id="vyLightNext" aria-label="Наступний">›</button>
+  <figure>
+    <img id="vyLightImg" src="" alt="">
+    <figcaption><span id="vyLightCap"></span><em id="vyLightKind"></em></figcaption>
+  </figure>
+</div>
+
+<section class="vy-end">
+  <h2 class="vy-h1">До зустрічі у «Вікторі і Я»</h2>
+  <p class="vy-lead">Подзвоніть — підкажемо вільний час і допоможемо з приводом.</p>
+  <a class="vy-btn" href="tel:+380994496938">+380 99 449 69 38</a>
+</section>
+
+<footer class="vy-foot">
+  <span>© Ресторан «Віктор і Я», вул. Грушевського, 5, Червоноград (Шептицький), 80109</span>
+  <div class="vy-socials">
+    <a href="https://www.instagram.com/viktor_i_ya_restaurant/" target="_blank" rel="noopener">Instagram</a>
+    <a href="tel:+380994496938">+380 99 449 69 38</a>
+    <a href="https://www.openstreetmap.org/node/4285239789" target="_blank" rel="noopener">Ми на карті</a>
+  </div>
+</footer>
+
+<div class="vy-toast" id="vyToast" role="status" aria-live="polite"></div>
+
+<button class="vy-flake" id="vySnowBtn" aria-pressed="true" title="Вимкнути сніг">
+  <span aria-hidden="true">❄</span>
+  <span class="vy-sr">Сніг</span>
+</button>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Контакти — ресторан «Віктор і Я»</title>
+<meta name="description" content="вул. Грушевського, 5, Червоноград. Телефон +380 99 449 69 38. Вт–Нд, 12:00–22:00.">
+<meta name="theme-color" content="#0A1119">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Commissioner:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="vy-progress" aria-hidden="true"></div>
+<canvas id="vy-snow" aria-hidden="true"></canvas>
+
+<header class="vy-head">
+  <a class="vy-logo" href="index.html" aria-label="Віктор і Я — на головну">
+    <b>Віктор <i>і</i> Я</b>
+    <span>Ресторан • Караоке</span>
+  </a>
+
+  <nav class="vy-nav" id="vyNav">
+    <a href="index.html">Головна</a>
+    <a href="menu.html">Меню</a>
+    <a href="gallery.html">Галерея</a>
+    <a href="events.html">Свята</a>
+    <a href="contacts.html" class="is-here" aria-current="page">Контакти</a>
+  </nav>
+
+  <div class="vy-head-side">
+    <a class="vy-btn vy-btn--neon" href="tel:+380994496938">Подзвонити</a>
+    <button class="vy-burger" id="vyBurger" aria-label="Меню сайту" aria-expanded="false" aria-controls="vyNav">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<section class="vy-hero" style="min-height:min(62vh, 580px)">
+  <div class="vy-hero-media">
+    <img src="assets/img/vhid.webp" alt="" aria-hidden="true" fetchpriority="high">
+  </div>
+  <div class="vy-hero-in">
+    <p class="vy-eyebrow">Де нас шукати</p>
+    <h1 class="vy-h1">Контакти</h1>
+    <p class="vy-hero-sub vy-lead">Під червоним неоном на Грушевського. Подзвоніть заздалегідь — особливо у вихідні.</p>
+  </div>
+</section>
+<main>
+
+<section class="vy-sect vy-sect--light">
+  <div class="vy-wrap">
+    <dl class="vy-contact vy-rise">
+      <div>
+        <dt>Адреса</dt>
+        <dd>вул. Грушевського, 5<small>Червоноград (Шептицький), 80109</small></dd>
+      </div>
+      <div>
+        <dt>Телефон</dt>
+        <dd><a href="tel:+380994496938">+380 99 449 69 38</a><small>бронювання і питання по бенкетах</small></dd>
+      </div>
+      <div>
+        <dt>Години</dt>
+        <dd>12:00 – 22:00<small>вівторок – неділя, понеділок вихідний</small></dd>
+      </div>
+      <div>
+        <dt>Instagram</dt>
+        <dd><a href="https://www.instagram.com/viktor_i_ya_restaurant/" target="_blank" rel="noopener">@viktor_i_ya_restaurant</a><small>свіжі страви й свята</small></dd>
+      </div>
+    </dl>
+
+    <div class="vy-map vy-rise">
+      <iframe title="Ресторан «Віктор і Я» на карті" loading="lazy"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=24.2308%2C50.3876%2C24.2429%2C50.3933&layer=mapnik&marker=50.3904258%2C24.2368466"></iframe>
+    </div>
+    <p class="vy-note vy-rise">
+      <b>Відкрити в картах</b>
+      <span>— <a href="https://www.openstreetmap.org/node/4285239789" target="_blank" rel="noopener">OpenStreetMap</a>, точка стоїть на самому закладі.</span>
+    </p>
+  </div>
+</section>
+
+<section class="vy-sect vy-sect--dark" id="bron">
+  <div class="vy-wrap">
+    <div class="vy-head-row vy-rise">
+      <div>
+        <p class="vy-eyebrow">Бронювання</p>
+        <h2 class="vy-h2">Столик на ваш вечір</h2>
+      </div>
+      <a class="vy-btn vy-btn--neon" href="tel:+380994496938">+380 99 449 69 38</a>
+    </div>
+    <div class="vy-rise">
+
+    <form class="vy-form" id="vyForm" novalidate>
+      <div class="vy-field">
+        <label for="vyName">Ім'я</label>
+        <input id="vyName" name="name" type="text" required autocomplete="name" placeholder="Як до вас звертатись">
+        <em>Напишіть, будь ласка, ім'я</em>
+      </div>
+      <div class="vy-field">
+        <label for="vyPhone">Телефон</label>
+        <input id="vyPhone" name="phone" type="tel" required autocomplete="tel" placeholder="+380 __ ___ __ __">
+        <em>Потрібен номер для підтвердження</em>
+      </div>
+      <div class="vy-field">
+        <label for="vyDate">Дата</label>
+        <input id="vyDate" name="date" type="date" required>
+        <em>Оберіть дату</em>
+      </div>
+      <div class="vy-field">
+        <label for="vyTime">Час</label>
+        <select id="vyTime" name="time">
+          <option>12:00</option>
+          <option>13:00</option>
+          <option>14:00</option>
+          <option>15:00</option>
+          <option>16:00</option>
+          <option>17:00</option>
+          <option>18:00</option>
+          <option selected>19:00</option>
+          <option>20:00</option>
+          <option>21:00</option>
+        </select>
+      </div>
+      <div class="vy-field">
+        <label for="vyGuests">Гостей</label>
+        <select id="vyGuests" name="guests">
+          <option>1</option>
+          <option selected>2</option>
+          <option>3</option>
+          <option>4</option>
+          <option>5</option>
+          <option>6</option>
+          <option>8</option>
+          <option>10</option>
+          <option>12</option>
+          <option>15+</option>
+        </select>
+      </div>
+      <div class="vy-field">
+        <label for="vyReason">Привід</label>
+        <select id="vyReason" name="reason">
+          <option>Вечеря</option>
+          <option>День народження</option>
+          <option>Бенкет</option>
+          <option>Бізнес-ланч</option>
+          <option>Сімейні вихідні</option>
+          <option>Караоке</option>
+        </select>
+      </div>
+      <div class="vy-field vy-field--wide">
+        <label for="vyNote">Побажання</label>
+        <textarea id="vyNote" name="note" placeholder="Столик біля вікна, дитячий стільчик, торт — напишіть, що врахувати"></textarea>
+      </div>
+      <div class="vy-form-foot">
+        <button class="vy-btn" type="submit">Надіслати заявку</button>
+        <p>Форма нічого не надсилає: сторінка працює без сервера. Щоб забронювати напевно — зателефонуйте.</p>
+      </div>
+    </form>
+
+    <div class="vy-done" id="vyDone">
+      <h3 class="vy-h3">Заявку складено</h3>
+      <p id="vyDoneLine"></p>
+      <p>Але надіслати її нікуди: це локальний макет. Наберіть <a href="tel:+380994496938">+380 99 449 69 38</a> — і столик ваш.</p>
+      <button type="button" id="vyAgain">Скласти ще раз</button>
+    </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<section class="vy-end">
+  <h2 class="vy-h1">Чекаємо на вас</h2>
+  <p class="vy-lead">Вт – Нд, з 12:00 до 22:00, вул. Грушевського, 5.</p>
+  <a class="vy-btn" href="tel:+380994496938">+380 99 449 69 38</a>
+</section>
+
+<footer class="vy-foot">
+  <span>© Ресторан «Віктор і Я», вул. Грушевського, 5, Червоноград (Шептицький), 80109</span>
+  <div class="vy-socials">
+    <a href="https://www.instagram.com/viktor_i_ya_restaurant/" target="_blank" rel="noopener">Instagram</a>
+    <a href="tel:+380994496938">+380 99 449 69 38</a>
+    <a href="https://www.openstreetmap.org/node/4285239789" target="_blank" rel="noopener">Ми на карті</a>
+  </div>
+</footer>
+
+<div class="vy-toast" id="vyToast" role="status" aria-live="polite"></div>
+
+<button class="vy-flake" id="vySnowBtn" aria-pressed="true" title="Вимкнути сніг">
+  <span aria-hidden="true">❄</span>
+  <span class="vy-sr">Сніг</span>
+</button>
+<script src="js/app.js"></script>
+</body>
+</html>

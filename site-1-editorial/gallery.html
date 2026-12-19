@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Галерея — ресторан «Віктор і Я»</title>
+<meta name="description" content="Фасад, зали, бенкети, страви й деталі ресторану «Віктор і Я» у Червонограді.">
+<meta name="theme-color" content="#0A1119">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Commissioner:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="vy-progress" aria-hidden="true"></div>
+<canvas id="vy-snow" aria-hidden="true"></canvas>
+
+<header class="vy-head">
+  <a class="vy-logo" href="index.html" aria-label="Віктор і Я — на головну">
+    <b>Віктор <i>і</i> Я</b>
+    <span>Ресторан • Караоке</span>
+  </a>
+
+  <nav class="vy-nav" id="vyNav">
+    <a href="index.html">Головна</a>
+    <a href="menu.html">Меню</a>
+    <a href="gallery.html" class="is-here" aria-current="page">Галерея</a>
+    <a href="events.html">Свята</a>
+    <a href="contacts.html">Контакти</a>
+  </nav>
+
+  <div class="vy-head-side">
+    <a class="vy-btn vy-btn--neon" href="tel:+380994496938">Подзвонити</a>
+    <button class="vy-burger" id="vyBurger" aria-label="Меню сайту" aria-expanded="false" aria-controls="vyNav">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<section class="vy-hero" style="min-height:min(62vh, 580px)">
+  <div class="vy-hero-media">
+    <img src="assets/img/zala-bankett.webp" alt="" aria-hidden="true" fetchpriority="high">
+  </div>
+  <div class="vy-hero-in">
+    <p class="vy-eyebrow">Знімки</p>
+    <h1 class="vy-h1">Галерея</h1>
+    <p class="vy-hero-sub vy-lead">Фасад під неоном, зали, накриті столи, страви та свята — усе знято в самому закладі.</p>
+  </div>
+</section>
+<main>
+
+<section class="vy-sect vy-sect--deep" data-vy-group="gal">
+  <div class="vy-wrap">
+    <div class="vy-head-row vy-rise">
+      <div>
+        <p class="vy-eyebrow">32 знімків</p>
+        <h2 class="vy-h2">Оберіть, що подивитись</h2>
+      </div>
+
+    <div class="vy-filters" data-vy-filter="gal">
+      <button type="button" data-vy-pick="*" class="is-on">Усе</button>
+      <button type="button" data-vy-pick="fasad">Фасад</button>
+      <button type="button" data-vy-pick="interier">Інтер'єр</button>
+      <button type="button" data-vy-pick="bankett">Бенкети</button>
+      <button type="button" data-vy-pick="svyata">Свята</button>
+      <button type="button" data-vy-pick="stravy">Страви</button>
+      <button type="button" data-vy-pick="bar">Бар</button>
+      <button type="button" data-vy-pick="dity">Діти</button>
+      <button type="button" data-vy-pick="karaoke">Караоке</button>
+      <button type="button" data-vy-pick="detali">Деталі</button>
+    </div>
+    </div>
+
+    <div class="vy-grid vy-rise">
+
+      <figure class="vy-tile" tabindex="0" role="button" data-vy-tag="fasad"
+              data-vy-name="Неон над входом" data-vy-kind="фасад" data-vy-full="assets/img/fasad.webp">
+        <img src="assets/img/sq/fasad.webp" alt="Неон над входом" loading="lazy" decoding="async" width="860" height="860">
+        <figcaption class="vy-tile-cap"><b>Неон над входом</b><span>фасад</span></figcaption>
+      </figure>
+
+      <figure class="vy-tile" tabindex="0" role="button" data-vy-tag="fasad"
+              data-vy-name="Тераса біля входу" data-vy-kind="фасад" data-vy-full="assets/img/vhid.webp">
+        <img src="assets/img/sq/vhid.webp" alt="Тераса біля входу" loading="lazy" decoding="async" width="860" height="860">
+        <figcaption class="vy-tile-cap"><b>Тераса біля входу</b><span>фасад</span></figcaption>
+      </figure>
+
+      <figure class="vy-tile" tabindex="0" role="button" data-vy-tag="interier"
+              data-vy-name="Велика зала" data-vy-kind="інтер'єр" data-vy-full="assets/img/zala-bankett.webp">
+        <img src="assets/img/sq/zala-bankett.webp" alt="Велика зала" loading="lazy" decoding="async" width="860" height="860">
+        <figcaption class="vy-tile-cap"><b>Велика зала</b><span>інтер'єр</span></figcaption>
+      </figure>
+
+      <figure class="vy-tile" tabindex="0" role="button" data-vy-tag="interier"
+              data-vy-name="Накритий стіл" data-vy-kind="інтер'єр" data-vy-full="assets/img/zala-nakryta.webp">
+        <img src="assets/img/sq/zala-nakryta.webp" alt="Накритий стіл" loading="lazy" decoding="async" width="860" height="860">
+        <figcaption class="vy-tile-cap"><b>Накритий стіл</b><span>інтер'єр</span></figcaption>
+      </figure>
+
+      <figure class="vy-tile" tabindex="0" role="button" data-vy-tag="interier"
+              data-vy-name="Зала перед гостями" data-vy-kind="інтер'єр" data-vy-full="assets/img/zala-oficiant.webp">
+        <img src="assets/img/sq/zala-oficiant.webp" alt="Зала перед гостями" loading="lazy" decoding="async" width="860" height="860">
+        <figcaption class="vy-tile-cap"><b>Зала перед гостями</b><span>інтер'єр</span></figcaption>
+      </figure>
+
+      <figure class="vy-tile" tabindex="0" role="button" data-vy-tag="interier"
+              data-vy-name="Святкова зала" data-vy-kind="інтер'єр" data-vy-full="assets/img/zala-yalynka.webp">
+        <img src="assets/img/sq/zala-yalynka.webp" alt="Святкова зала" loading="lazy" decoding="async" width="860" height="860">
+        <figcaption class="vy-tile-cap"><b>Святкова зала</b><span>інтер'єр</span></figcaption>
+      </figure>
+
+      <figure class="vy-tile" tabindex="0" role="button" data-vy-tag="svyata"
+              data-vy-name="Ялинка у залі" data-vy-kind="свята" data-vy-full="assets/img/yalynka.webp">
+        <img src="assets/img/sq/yalynka.webp" alt="Ялинка у залі" loading="lazy" decoding="async" width="860" height="860">
+        <figcaption class="vy-tile-cap"><b>Ялинка у залі</b><span>свята</span></figcaption>
+      </figure>
+
+      <figure class="vy-tile" tabindex="0" role="button" data-vy-tag="bankett"
+              data-vy-name="Бенкет у пудровому" data-vy-kind="бенкети" data-vy-full="assets/img/bankett-rozhevyi.webp">
+        <img src="assets/img/sq/bankett-rozhevyi.webp" alt="Бенкет у пудровому" loading="lazy" decoding="async" width="860" height="860">
+        <figcaption class="vy-tile-cap"><b>Бенкет у пудровому</b><span>бенкети</span></figcaption>
+      </figure>
+
+      <figure class="vy-tile" tabindex="0" role="button" data-vy-tag="bankett"
+              data-vy-name="Весільне оформлення" data-vy-kind="бенкети" data-vy-full="assets/img/bankett-vesillya.webp">
+        <img src="assets/img/sq/bankett-vesillya.webp" alt="Весільне оформлення" loading="lazy" decoding="async" width="860" height="860">
+        <figcaption class="vy-tile-cap"><b>Весільне оформлення</b><span>бенкети</span></figcaption>
+      </figure>
+
+      <figure class="vy-tile" tabindex="0" role="button" data-vy-tag="bankett"
+              data-vy-name="Довгий стіл на гостей" data-vy-kind="бенкети" data-vy-full="assets/img/bankett-velykyi.webp">
+        <img src="assets/img/sq/bankett-velykyi.webp" alt="Довгий стіл на гостей" loading="lazy" decoding="async" width="860" height="860">
+        <figcaption class="vy-tile-cap"><b>Довгий стіл на гостей</b><span>бенкети</span></figcaption>
+      </figure>
+
+      <figure class="vy-tile" tabindex="0" role="button" data-vy-tag="svyata"
+              data-vy-name="День народження" data-vy-kind="свята" data-vy-full="assets/img/bankett-kulky.webp">
+        <img src="assets/img/sq/bankett-kulky.webp" alt="День народження" loading="lazy" decoding="async" width="860" height="860">
+        <figcaption class="vy-tile-cap"><b>День народження</b><span>свята</span></figcaption>
+      </figure>
+
+      <figure class="vy-tile" tabindex="0" role="button" data-vy-tag="svyata"
+              data-vy-name="Фотозона зі сферами" data-vy-kind="свята" data-vy-full="assets/img/svyato-shary.webp">
+        <img src="assets/img/sq/svyato-shary.webp" alt="Фотозона зі сферами" loading="lazy" decoding="async" width="860" height="860">
+        <figcaption class="vy-tile-cap"><b>Фотозона зі сферами</b><span>свята</span></figcaption>
+      </figure>
+
+      <figure class="vy-tile" tabindex="0" role="button" data-vy-tag="stravy"
+              data-vy-name="Бурата з хамоном" data-vy-kind="страви" data-vy-full="assets/img/burata.webp">
+        <img src="assets/img/sq/burata.webp" alt="Бурата з хамоном" loading="lazy" decoding="async" width="860" height="860">
+        <figcaption class="vy-tile-cap"><b>Бурата з хамоном</b><span>страви</span></figcaption>
+      </figure>
+
+      <figure class="vy-tile" tabindex="0" role="button" data-vy-tag="stravy"
+              data-vy-name="Дорадо на дошці" data-vy-kind="страви" data-vy-full="assets/img/dorado.webp">
+        <img src="assets/img/sq/dorado.webp" alt="Дорадо на дошці" loading="lazy" decoding="async" width="860" height="860">
+        <figcaption class="vy-tile-cap"><b>Дорадо на дошці</b><span>страви</span></figcaption>
+      </figure>
+
+      <figure class="vy-tile" tabindex="0" role="button" data-vy-tag="stravy"
+              data-vy-name="Подача на вогні" data-vy-kind="страви" data-vy-full="assets/img/vohon.webp">
+        <img src="assets/img/sq/vohon.webp" alt="Подача на вогні" loading="lazy" decoding="async" width="860" height="860">
+        <figcaption class="vy-tile-cap"><b>Подача на вогні</b><span>страви</span></figcaption>
+      </figure>
+
+      <figure class="vy-tile" tabindex="0" role="button" data-vy-tag="stravy"
+              data-vy-name="Брускети-асорті" data-vy-kind="страви" data-vy-full="assets/img/brusketty.webp">
+        <img src="assets/img/sq/brusketty.webp" alt="Брускети-асорті" loading="lazy" decoding="async" width="860" height="860">
+        <figcaption class="vy-tile-cap"><b>Брускети-асорті</b><span>страви</span></figcaption>
+      </figure>
+
+      <figure class="vy-tile" tabindex="0" role="button" data-vy-tag="stravy"
+              data-vy-name="Авторська подача" data-vy-kind="страви" data-vy-full="assets/img/podacha.webp">
+        <img src="assets/img/sq/podacha.webp" alt="Авторська подача" loading="lazy" decoding="async" width="860" height="860">
+        <figcaption class="vy-tile-cap"><b>Авторська подача</b><span>страви</span></figcaption>
+      </figure>
+
+      <figure class="vy-tile" tabindex="0" role="button" data-vy-tag="stravy"
+              data-vy-name="Салат із томатами" data-vy-kind="страви" data-vy-full="assets/img/salat-tomaty.webp">
+        <img src="assets/img/sq/salat-tomaty.webp" alt="Салат із томатами" loading="lazy" decoding="async" width="860" height="860">
+        <figcaption class="vy-tile-cap"><b>Салат із томатами</b><span>страви</span></figcaption>
+      </figure>
+
+      <figure class="vy-tile" tabindex="0" role="button" data-vy-tag="stravy"
+              data-vy-name="Салат із грінками" data-vy-kind="страви" data-vy-full="assets/img/salat-hrinky.webp">
+        <img src="assets/img/sq/salat-hrinky.webp" alt="Салат із грінками" loading="lazy" decoding="async" width="860" height="860">
+        <figcaption class="vy-tile-cap"><b>Салат із грінками</b><span>страви</span></figcaption>
+      </figure>
+
+      <figure class="vy-tile" tabindex="0" role="button" data-vy-tag="stravy"
+              data-vy-name="Канапе до фуршету" data-vy-kind="страви" data-vy-full="assets/img/kanape.webp">
+        <img src="assets/img/sq/kanape.webp" alt="Канапе до фуршету" loading="lazy" decoding="async" width="860" height="860">
+        <figcaption class="vy-tile-cap"><b>Канапе до фуршету</b><span>страви</span></figcaption>
+      </figure>
+
+      <figure class="vy-tile" tabindex="0" role="button" data-vy-tag="stravy"
+              data-vy-name="Устриці з лимоном" data-vy-kind="страви" data-vy-full="assets/img/ustrytsi.webp">
+        <img src="assets/img/sq/ustrytsi.webp" alt="Устриці з лимоном" loading="lazy" decoding="async" width="860" height="860">
+        <figcaption class="vy-tile-cap"><b>Устриці з лимоном</b><span>страви</span></figcaption>
+      </figure>
+
+      <figure class="vy-tile" tabindex="0" role="button" data-vy-tag="detali"
+              data-vy-name="Стіл перед гостями" data-vy-kind="деталі" data-vy-full="assets/img/stil.webp">
+        <img src="assets/img/sq/stil.webp" alt="Стіл перед гостями" loading="lazy" decoding="async" width="860" height="860">
+        <figcaption class="vy-tile-cap"><b>Стіл перед гостями</b><span>деталі</span></figcaption>
+      </figure>
+
+      <figure class="vy-tile" tabindex="0" role="button" data-vy-tag="dity"
+              data-vy-name="Дитяча подача" data-vy-kind="діти" data-vy-full="assets/img/dytyache.webp">
+        <img src="assets/img/sq/dytyache.webp" alt="Дитяча подача" loading="lazy" decoding="async" width="860" height="860">
+        <figcaption class="vy-tile-cap"><b>Дитяча подача</b><span>діти</span></figcaption>
+      </figure>
+
+      <figure class="vy-tile" tabindex="0" role="button" data-vy-tag="dity"
+              data-vy-name="Ведмедик на святі" data-vy-kind="діти" data-vy-full="assets/img/vedmedyk.webp">
+        <img src="assets/img/sq/vedmedyk.webp" alt="Ведмедик на святі" loading="lazy" decoding="async" width="860" height="860">
+        <figcaption class="vy-tile-cap"><b>Ведмедик на святі</b><span>діти</span></figcaption>
+      </figure>
+
+      <figure class="vy-tile" tabindex="0" role="button" data-vy-tag="bar"
+              data-vy-name="Аперитив" data-vy-kind="бар" data-vy-full="assets/img/aperol.webp">
+        <img src="assets/img/sq/aperol.webp" alt="Аперитив" loading="lazy" decoding="async" width="860" height="860">
+        <figcaption class="vy-tile-cap"><b>Аперитив</b><span>бар</span></figcaption>
+      </figure>
+
+      <figure class="vy-tile" tabindex="0" role="button" data-vy-tag="bar"
+              data-vy-name="Мохіто" data-vy-kind="бар" data-vy-full="assets/img/mohito.webp">
+        <img src="assets/img/sq/mohito.webp" alt="Мохіто" loading="lazy" decoding="async" width="860" height="860">
+        <figcaption class="vy-tile-cap"><b>Мохіто</b><span>бар</span></figcaption>
+      </figure>
+
+      <figure class="vy-tile" tabindex="0" role="button" data-vy-tag="bar"
+              data-vy-name="Келих вина" data-vy-kind="бар" data-vy-full="assets/img/vyno.webp">
+        <img src="assets/img/sq/vyno.webp" alt="Келих вина" loading="lazy" decoding="async" width="860" height="860">
+        <figcaption class="vy-tile-cap"><b>Келих вина</b><span>бар</span></figcaption>
+      </figure>
+
+      <figure class="vy-tile" tabindex="0" role="button" data-vy-tag="bar"
+              data-vy-name="Лід у келиху" data-vy-kind="бар" data-vy-full="assets/img/voda.webp">
+        <img src="assets/img/sq/voda.webp" alt="Лід у келиху" loading="lazy" decoding="async" width="860" height="860">
+        <figcaption class="vy-tile-cap"><b>Лід у келиху</b><span>бар</span></figcaption>
+      </figure>
+
+      <figure class="vy-tile" tabindex="0" role="button" data-vy-tag="karaoke"
+              data-vy-name="Неон, під яким співають" data-vy-kind="караоке" data-vy-full="assets/img/karaoke.webp">
+        <img src="assets/img/sq/karaoke.webp" alt="Неон, під яким співають" loading="lazy" decoding="async" width="860" height="860">
+        <figcaption class="vy-tile-cap"><b>Неон, під яким співають</b><span>караоке</span></figcaption>
+      </figure>
+
+      <figure class="vy-tile" tabindex="0" role="button" data-vy-tag="detali"
+              data-vy-name="Деталі оформлення" data-vy-kind="деталі" data-vy-full="assets/img/dekor.webp">
+        <img src="assets/img/sq/dekor.webp" alt="Деталі оформлення" loading="lazy" decoding="async" width="860" height="860">
+        <figcaption class="vy-tile-cap"><b>Деталі оформлення</b><span>деталі</span></figcaption>
+      </figure>
+
+      <figure class="vy-tile" tabindex="0" role="button" data-vy-tag="detali"
+              data-vy-name="Квіти у залі" data-vy-kind="деталі" data-vy-full="assets/img/kvity.webp">
+        <img src="assets/img/sq/kvity.webp" alt="Квіти у залі" loading="lazy" decoding="async" width="860" height="860">
+        <figcaption class="vy-tile-cap"><b>Квіти у залі</b><span>деталі</span></figcaption>
+      </figure>
+
+      <figure class="vy-tile" tabindex="0" role="button" data-vy-tag="detali"
+              data-vy-name="Зустріч за столом" data-vy-kind="деталі" data-vy-full="assets/img/podruhy.webp">
+        <img src="assets/img/sq/podruhy.webp" alt="Зустріч за столом" loading="lazy" decoding="async" width="860" height="860">
+        <figcaption class="vy-tile-cap"><b>Зустріч за столом</b><span>деталі</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="vy-sect vy-sect--dark">
+  <div class="vy-wrap">
+    <div class="vy-head-row vy-rise">
+      <div>
+        <p class="vy-eyebrow">Відео</p>
+        <h2 class="vy-h2">Вечір у русі</h2>
+      </div>
+    </div>
+    <div class="vy-reels vy-rise">
+      <figure class="vy-reel">
+        <video data-vy-film muted loop playsinline preload="none" poster="assets/img/poster-hero.webp">
+          <source src="assets/video/hero.mp4" type="video/mp4">
+        </video>
+        <figcaption><b>Від входу до зали</b><span>фасад • зала</span></figcaption>
+      </figure>
+      <figure class="vy-reel">
+        <video data-vy-film muted loop playsinline preload="none" poster="assets/img/poster-stravy.webp">
+          <source src="assets/video/stravy.mp4" type="video/mp4">
+        </video>
+        <figcaption><b>Накритий стіл</b><span>страви</span></figcaption>
+      </figure>
+      <figure class="vy-reel">
+        <video data-vy-film muted loop playsinline preload="none" poster="assets/img/poster-zala.webp">
+          <source src="assets/video/zala.mp4" type="video/mp4">
+        </video>
+        <figcaption><b>Зала перед гостями</b><span>інтер'єр</span></figcaption>
+      </figure>
+      <figure class="vy-reel">
+        <video data-vy-film muted loop playsinline preload="none" poster="assets/img/poster-kuhnya.webp">
+          <source src="assets/video/kuhnya.mp4" type="video/mp4">
+        </video>
+        <figcaption><b>Просто зі сковороди</b><span>кухня</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div class="vy-light" id="vyLight" role="dialog" aria-modal="true" aria-label="Перегляд знімка">
+  <button class="vy-light-close" id="vyLightClose" aria-label="Закрити">✕</button>
+  <button class="vy-light-nav vy-light-prev" id="vyLightPrev" aria-label="Попередній">‹</button>
+  <button class="vy-light-nav vy-light-next" id="vyLightNext" aria-label="Наступний">›</button>
+  <figure>
+    <img id="vyLightImg" src="" alt="">
+    <figcaption><span id="vyLightCap"></span><em id="vyLightKind"></em></figcaption>
+  </figure>
+</div>
+
+<section class="vy-end">
+  <h2 class="vy-h1">Хочете так само у себе на святі?</h2>
+  <p class="vy-lead">Зала, оформлення й кухня — за один дзвінок.</p>
+  <a class="vy-btn" href="tel:+380994496938">+380 99 449 69 38</a>
+</section>
+
+<footer class="vy-foot">
+  <span>© Ресторан «Віктор і Я», вул. Грушевського, 5, Червоноград (Шептицький), 80109</span>
+  <div class="vy-socials">
+    <a href="https://www.instagram.com/viktor_i_ya_restaurant/" target="_blank" rel="noopener">Instagram</a>
+    <a href="tel:+380994496938">+380 99 449 69 38</a>
+    <a href="https://www.openstreetmap.org/node/4285239789" target="_blank" rel="noopener">Ми на карті</a>
+  </div>
+</footer>
+
+<div class="vy-toast" id="vyToast" role="status" aria-live="polite"></div>
+
+<button class="vy-flake" id="vySnowBtn" aria-pressed="true" title="Вимкнути сніг">
+  <span aria-hidden="true">❄</span>
+  <span class="vy-sr">Сніг</span>
+</button>
+<script src="js/app.js"></script>
+</body>
+</html>

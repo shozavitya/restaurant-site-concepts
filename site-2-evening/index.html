@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Віктор і Я — вечір у ресторані</title>
+<meta name="description" content="Ресторан «Віктор і Я», Червоноград: авторське меню та шоу-подача, бенкетні зали, бізнес-ланчі. вул. Грушевського, 5. Вт–Нд 12:00–22:00.">
+<meta name="theme-color" content="#0E0C0A">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="vx-progress" id="vxProgress" aria-hidden="true"></div>
+<canvas id="vxSnow" aria-hidden="true"></canvas>
+
+<header class="vx-head" id="vxHead">
+  <a class="vx-logo" href="#top">
+    <b>Віктор <i>і</i> Я</b>
+    <span>Ресторан • Червоноград</span>
+  </a>
+
+  <nav class="vx-nav" id="vxNav" aria-label="Розділи">
+    <a href="#zaklad">Про заклад</a>
+    <a href="#galereya">Галерея</a>
+    <a href="#menyu">Меню</a>
+    <a href="#svyata">Свята</a>
+    <a href="#bron">Бронювання</a>
+  </nav>
+
+  <div class="vx-head-side">
+    <a class="vx-btn vx-btn--solid" href="tel:+380994496938">Подзвонити</a>
+    <button class="vx-burger" id="vxBurger" type="button" aria-label="Меню сайту" aria-expanded="false" aria-controls="vxNav">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+<!-- ─────────── ПЕРШИЙ ЕКРАН ─────────── -->
+<section class="vx-hero" id="top">
+  <div class="vx-hero-bg">
+    <img src="assets/img/wide-fasad.webp" alt="Фасад ресторану «Віктор і Я» з червоною неоновою вивіскою" fetchpriority="high" width="1800" height="1012">
+  </div>
+
+  <div class="vx-hero-in">
+    <div>
+      <p class="vx-tag">Сімейний ресторан • Караоке</p>
+      <h1 class="vx-h1">Вечір, який<br>хочеться <em>повторити</em></h1>
+      <p class="vx-hero-sub vx-lead">Червоний неон над входом, велика зала під свято і кухня, яка подає страву як виставу.</p>
+
+      <div class="vx-hero-acts">
+        <a class="vx-btn vx-btn--solid" href="#bron">Забронювати стіл</a>
+        <a class="vx-btn" href="#menyu">Подивитись меню</a>
+      </div>
+
+      <dl class="vx-hero-facts">
+        <div><dt>Години</dt><dd>Вт–Нд, 12:00–22:00</dd></div>
+        <div><dt>Адреса</dt><dd>Грушевського, 5</dd></div>
+        <div><dt>Телефон</dt><dd><a href="tel:+380994496938">+380 99 449 69 38</a></dd></div>
+      </dl>
+    </div>
+
+    <figure class="vx-hero-film">
+      <video data-vx-film muted loop playsinline autoplay preload="auto"
+             poster="assets/img/still-scene1-zaklad.webp" aria-hidden="true">
+        <source src="assets/video/scene1-zaklad.mp4" type="video/mp4">
+      </video>
+      <figcaption>Від входу до зали</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ─────────── ПРО ЗАКЛАД ─────────── -->
+<section class="vx-sect" id="zaklad">
+  <div class="vx-wrap">
+    <div class="vx-about">
+      <div class="vx-rise">
+        <p class="vx-tag">Про заклад</p>
+        <h2 class="vx-h2">Більше, ніж просто<br>повечеряти</h2>
+        <div class="vx-about-text">
+          <p>«Віктор і Я» стоїть на Грушевського під червоним неоном, який у Червонограді знають без адреси.</p>
+          <p>Усередині — великі зали з люстрами й колонами. У буднє тут обідають, у вихідні накривають довгий стіл на все товариство: весілля, хрестини, дні народження, корпоратив, дівич-вечір.</p>
+          <p>Кухня тримається авторського меню — дорадо з хрусткою скоринкою, бурата з хамоном, подача на вогні просто біля столу. Для дітей своя подача й розваги, щоб батьки встигли повечеряти спокійно.</p>
+        </div>
+      </div>
+
+      <figure class="vx-stack vx-rise" style="--vx-d:100ms">
+        <img src="assets/img/zala.webp" alt="Велика зала з люстрами й накритими столами" loading="lazy">
+        <figcaption class="vx-stack-card">
+          <p class="vx-tag">Зала</p>
+          <p>Перевдягається під привід — від тихої сімейної вечері до весілля на все товариство.</p>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="vx-facts vx-rise">
+      <div><b>Авторське меню</b><span>Страви готують і подають із показом — шоу-подача просто за столом.</span></div>
+      <div><b>Бенкетні зали</b><span>Оформлення, довгий стіл і кухня, яка встигає на всіх гостей.</span></div>
+      <div><b>Бізнес-ланчі</b><span>У будні — окреме меню дня, швидко й без очікування.</span></div>
+      <div><b>Караоке</b><span>Під неоновим написом співають до пізнього вечора.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── СЦЕНА: ЗАЛА ─────────── -->
+<section class="vx-scene">
+  <video data-vx-film muted loop playsinline preload="none"
+         poster="assets/img/still-scene2-atmosfera.webp" aria-hidden="true">
+    <source src="assets/video/scene2-atmosfera.mp4" type="video/mp4">
+  </video>
+  <div class="vx-scene-in vx-rise">
+    <p class="vx-tag">Атмосфера</p>
+    <h3>Зала перед гостями</h3>
+    <p>Люстри, накриті столи й світло, яке робить вечір теплим ще до першої страви.</p>
+  </div>
+</section>
+
+<!-- ─────────── ГАЛЕРЕЯ ─────────── -->
+<section class="vx-sect vx-sect--warm" id="galereya" data-vx-group>
+  <div class="vx-wrap">
+    <div class="vx-head-row vx-rise">
+      <div>
+        <p class="vx-tag">Галерея</p>
+        <h2 class="vx-h2">Як у нас виглядає вечір</h2>
+      </div>
+      <div class="vx-filters" data-vx-filter>
+        <button type="button" data-vx-pick="*" class="is-on">Усе</button>
+        <button type="button" data-vx-pick="zal">Зали</button>
+        <button type="button" data-vx-pick="bankett">Бенкети</button>
+        <button type="button" data-vx-pick="kuhnya">Кухня</button>
+        <button type="button" data-vx-pick="detali">Деталі</button>
+      </div>
+    </div>
+
+    <div class="vx-grid vx-rise" id="vxGrid"></div>
+  </div>
+</section>
+
+<!-- ─────────── СЦЕНА: КУХНЯ ─────────── -->
+<section class="vx-scene">
+  <video data-vx-film muted loop playsinline preload="none"
+         poster="assets/img/still-scene4-kuhnya.webp" aria-hidden="true">
+    <source src="assets/video/scene4-kuhnya.mp4" type="video/mp4">
+  </video>
+  <div class="vx-scene-in vx-rise">
+    <p class="vx-tag">Кухня</p>
+    <h3>Просто зі сковороди</h3>
+    <p>Страва виходить із вогню й за хвилину стоїть перед вами.</p>
+  </div>
+</section>
+
+<!-- ─────────── МЕНЮ ─────────── -->
+<section class="vx-sect" id="menyu" data-vx-group>
+  <div class="vx-wrap">
+    <div class="vx-head-row vx-rise">
+      <div>
+        <p class="vx-tag">Меню</p>
+        <h2 class="vx-h2">Те, що подаємо</h2>
+      </div>
+      <div class="vx-filters" data-vx-filter>
+        <button type="button" data-vx-pick="*" class="is-on">Усе меню</button>
+        <button type="button" data-vx-pick="zakusky">Закуски</button>
+        <button type="button" data-vx-pick="salaty">Салати</button>
+        <button type="button" data-vx-pick="haryache">Гарячі страви</button>
+        <button type="button" data-vx-pick="bar">Бар</button>
+      </div>
+    </div>
+
+    <div class="vx-menu vx-rise" id="vxMenu"></div>
+
+    <p class="vx-note vx-rise">
+      <b>Ціни й повний перелік</b> — за телефоном
+      <a href="tel:+380994496938">+380 99 449 69 38</a> або в закладі.
+      Тут показано частину меню, яку ресторан публікує сам; описи страв — його власні.
+    </p>
+  </div>
+</section>
+
+<!-- ─────────── СВЯТА ─────────── -->
+<section class="vx-sect vx-sect--warm" id="svyata">
+  <div class="vx-wrap">
+    <div class="vx-head-row vx-rise">
+      <div>
+        <p class="vx-tag">Свята</p>
+        <h2 class="vx-h2">Привід знайдеться</h2>
+      </div>
+      <a class="vx-btn" href="tel:+380994496938">Обговорити свято</a>
+    </div>
+
+    <div class="vx-occ vx-rise">
+      <article class="vx-occ-card">
+        <img src="assets/img/vesillya.webp" alt="Зала у весільному оформленні" loading="lazy">
+        <div><span>велика зала</span><h3 class="vx-h3">Весілля</h3>
+          <p>Оформлення, довгий стіл і кухня, яка встигає на все товариство.</p></div>
+      </article>
+      <article class="vx-occ-card">
+        <img src="assets/img/bankett.webp" alt="Бенкетна зала у пудровому оформленні" loading="lazy">
+        <div><span>дівич-вечір</span><h3 class="vx-h3">Дівич-бранч</h3>
+          <p>Пудрове оформлення, фуршет і фотозона, біля якої затримуються всі.</p></div>
+      </article>
+      <article class="vx-occ-card">
+        <img src="assets/img/zala-dovha.webp" alt="Довгий накритий стіл на багато гостей" loading="lazy">
+        <div><span>корпоратив</span><h3 class="vx-h3">Колективом</h3>
+          <p>Накриємо стіл на відділ чи на всю компанію — з караоке під кінець вечора.</p></div>
+      </article>
+      <article class="vx-occ-card">
+        <img src="assets/img/yalynka.webp" alt="Ялинка у залі ресторану" loading="lazy">
+        <div><span>грудень – січень</span><h3 class="vx-h3">Новий рік</h3>
+          <p>Зала під гірляндами, ялинка і святкове меню — місця розбирають заздалегідь.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── БРОНЬ ─────────── -->
+<section class="vx-sect" id="bron">
+  <div class="vx-wrap">
+    <div class="vx-head-row vx-rise">
+      <div>
+        <p class="vx-tag">Бронювання</p>
+        <h2 class="vx-h2">Залишити столик за собою</h2>
+      </div>
+      <a class="vx-btn vx-btn--solid" href="tel:+380994496938">+380 99 449 69 38</a>
+    </div>
+
+    <div class="vx-panel vx-rise">
+      <form class="vx-form" id="vxForm" novalidate>
+        <div class="vx-f">
+          <label for="vxName">Ім'я</label>
+          <input id="vxName" name="name" type="text" required autocomplete="name" placeholder="Як до вас звертатись">
+          <em>Напишіть, будь ласка, ім'я</em>
+        </div>
+        <div class="vx-f">
+          <label for="vxPhone">Телефон</label>
+          <input id="vxPhone" name="phone" type="tel" required autocomplete="tel" placeholder="+380 __ ___ __ __">
+          <em>Потрібен номер — за ним підтверджують бронь</em>
+        </div>
+        <div class="vx-f">
+          <label for="vxDate">Дата</label>
+          <input id="vxDate" name="date" type="date" required>
+          <em>Оберіть дату. Понеділок — вихідний</em>
+        </div>
+        <div class="vx-f">
+          <label for="vxGuests">Гостей</label>
+          <div class="vx-steppers">
+            <button class="vx-step" type="button" id="vxLess" aria-label="Менше гостей">−</button>
+            <output id="vxGuests">2</output>
+            <button class="vx-step" type="button" id="vxMore" aria-label="Більше гостей">+</button>
+          </div>
+        </div>
+
+        <div class="vx-f vx-f--wide">
+          <label id="vxTimeLabel">Час</label>
+          <div class="vx-slots" id="vxSlots" role="group" aria-labelledby="vxTimeLabel"></div>
+        </div>
+
+        <div class="vx-f vx-f--wide">
+          <label for="vxNote">Привід і побажання</label>
+          <textarea id="vxNote" name="note" placeholder="День народження, столик біля вікна, дитячий стільчик, торт"></textarea>
+        </div>
+
+        <div class="vx-recap" aria-live="polite">
+          <div><b>Дата</b><span id="vxRecapDate">—</span></div>
+          <div><b>Час</b><span id="vxRecapTime">19:00</span></div>
+          <div><b>Гостей</b><span id="vxRecapGuests">2</span></div>
+        </div>
+
+        <div class="vx-form-foot">
+          <button class="vx-btn vx-btn--solid" type="submit">Скласти заявку</button>
+          <p>Сервіс бронювання не підключений: сторінка складе заявку, але не надішле. Підтвердити стіл можна дзвінком.</p>
+        </div>
+      </form>
+
+      <div class="vx-sent" id="vxSent" role="status">
+        <h3 class="vx-h3">Заявку складено — але не надіслано</h3>
+        <p>Сайт не має сервера, тож нікуди її не відправив. Скопіюйте текст і надішліть закладу в месенджер — або просто наберіть номер.</p>
+        <code id="vxSentText"></code>
+        <div class="vx-sent-acts">
+          <button class="vx-btn" type="button" id="vxCopy">Скопіювати заявку</button>
+          <a class="vx-btn vx-btn--solid" href="tel:+380994496938">+380 99 449 69 38</a>
+          <button class="vx-btn" type="button" id="vxReset">Змінити</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="vx-map vx-rise">
+      <iframe title="Ресторан «Віктор і Я» на карті" loading="lazy"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=24.2308%2C50.3876%2C24.2429%2C50.3933&layer=mapnik&marker=50.3904258%2C24.2368466"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── ФІНАЛ ─────────── -->
+<section class="vx-final">
+  <video data-vx-film muted loop playsinline preload="none"
+         poster="assets/img/still-scene1-zaklad.webp" aria-hidden="true">
+    <source src="assets/video/scene1-zaklad.mp4" type="video/mp4">
+  </video>
+  <div>
+    <h2 class="vx-h1">До зустрічі у<br>«Вікторі і Я»</h2>
+    <p class="vx-lead" style="margin-inline:auto">Вт – Нд, з 12:00 до 22:00, вул. Грушевського, 5.</p>
+    <a class="vx-btn vx-btn--solid" href="tel:+380994496938">+380 99 449 69 38</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="vx-foot">
+  <span>© Ресторан «Віктор і Я» — вул. Грушевського, 5, Червоноград (Шептицький)</span>
+  <div class="vx-foot-links">
+    <a href="https://www.instagram.com/viktor_i_ya_restaurant/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.openstreetmap.org/node/4285239789" target="_blank" rel="noopener">Ми на карті</a>
+    <a href="tel:+380994496938">+380 99 449 69 38</a>
+  </div>
+</footer>
+
+<div class="vx-light" id="vxLight" role="dialog" aria-modal="true" aria-label="Перегляд знімка">
+  <button class="vx-round vx-light-x" id="vxLightX" type="button" aria-label="Закрити">✕</button>
+  <button class="vx-round vx-light-p" id="vxLightP" type="button" aria-label="Попередній">‹</button>
+  <button class="vx-round vx-light-n" id="vxLightN" type="button" aria-label="Наступний">›</button>
+  <figure>
+    <img id="vxLightImg" src="" alt="">
+    <figcaption><b id="vxLightCap"></b><span class="vx-tag" id="vxLightKind"></span></figcaption>
+  </figure>
+</div>
+
+<button class="vx-flake" id="vxSnowBtn" type="button" aria-pressed="true" title="Вимкнути сніг">
+  <span aria-hidden="true">❄</span><span class="vx-sr">Сніг</span>
+</button>
+
+<div class="vx-toast" id="vxToast" role="status" aria-live="polite"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

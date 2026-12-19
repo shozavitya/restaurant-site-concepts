@@ -1,0 +1,691 @@
+/* ============================================================
+   «Віктор і Я» — ресторан • караоке, Червоноград
+   Вечір у закладі: від неону над входом до святкової зали.
+   Усі класи з префіксом vy-.
+   ============================================================ */
+
+:root{
+  --vy-ink:        #0A1119;
+  --vy-ink-2:      #101A25;
+  --vy-ink-3:      #15202C;
+  --vy-graphite:   #14161A;
+  --vy-paper:      #FAF6EE;
+  --vy-cream:      #F2EDE3;
+  --vy-sand:       #D8C6A5;
+  --vy-gold:       #C7A46A;
+  --vy-gold-lift:  #E8D2A2;
+  --vy-neon:       #E8374A;
+  --vy-neon-glow:  rgba(232, 55, 74, .5);
+
+  --vy-mute-dark:  #94A0AE;
+  --vy-mute-light: #837B6E;
+  --vy-line-dark:  rgba(216, 198, 165, .16);
+  --vy-line-gold:  rgba(199, 164, 106, .38);
+  --vy-line-light: rgba(20, 22, 26, .13);
+
+  --vy-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --vy-sans:  "Commissioner", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  --vy-gut: clamp(18px, 4vw, 64px);
+  --vy-rhythm: clamp(56px, 6.5vw, 104px);
+  --vy-ease: cubic-bezier(.22, .61, .36, 1);
+  --vy-slow: cubic-bezier(.16, 1, .3, 1);
+
+  /* Зерно поверх темних площин — знімає пластмасову гладкість */
+  --vy-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.42'/%3E%3C/svg%3E");
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+
+body{
+  margin:0;
+  background:var(--vy-ink);
+  color:var(--vy-cream);
+  font-family:var(--vy-sans);
+  font-weight:300;
+  font-size:clamp(15px, .5vw + 13.6px, 16.5px);
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+img,video{ max-width:100%; display:block; }
+figure{ margin:0; }
+p{ margin:0; }
+a{ color:inherit; text-decoration:none; }
+button{ font:inherit; color:inherit; background:none; border:none; cursor:pointer; }
+h1,h2,h3,h4{
+  font-family:var(--vy-serif);
+  font-weight:400;
+  line-height:1.03;
+  margin:0;
+  text-wrap:balance;
+  letter-spacing:-.008em;
+}
+:focus-visible{ outline:2px solid var(--vy-gold-lift); outline-offset:3px; border-radius:2px; }
+
+.vy-display{ font-size:clamp(2.9rem, 8.5vw, 7.2rem); }
+.vy-h1{      font-size:clamp(2.4rem, 5.6vw, 4.6rem); }
+.vy-h2{      font-size:clamp(2rem, 4.2vw, 3.5rem); }
+.vy-h3{      font-size:clamp(1.3rem, 2vw, 1.75rem); }
+.vy-lead{    font-size:clamp(1rem, 1.15vw, 1.18rem); line-height:1.55; }
+
+.vy-eyebrow{
+  font-size:.68rem;
+  font-weight:500;
+  letter-spacing:.32em;
+  text-transform:uppercase;
+  color:var(--vy-gold);
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.vy-eyebrow::before{
+  content:""; width:clamp(20px, 4vw, 44px); height:1px;
+  background:currentColor; opacity:.65;
+}
+
+/* ─────────── Секції ─────────── */
+.vy-sect{ position:relative; padding:var(--vy-rhythm) var(--vy-gut); }
+.vy-sect--light{ background:var(--vy-paper); color:var(--vy-ink); }
+.vy-sect--dark{  background:var(--vy-ink);   color:var(--vy-cream); }
+.vy-sect--deep{  background:var(--vy-graphite); color:var(--vy-cream); }
+/* Світло в темряві: тепле пляма-сяйво, щоб площина не була плоскою */
+.vy-sect--dark::before,
+.vy-sect--deep::before{
+  content:"";
+  position:absolute; inset:0;
+  background:
+    radial-gradient(60% 40% at 15% 0%, rgba(199,164,106,.09), transparent 70%),
+    radial-gradient(50% 45% at 92% 85%, rgba(232,55,74,.07), transparent 70%);
+  pointer-events:none;
+}
+.vy-sect > *{ position:relative; z-index:1; }
+.vy-wrap{ max-width:1280px; margin-inline:auto; }
+.vy-head-row{
+  display:flex; flex-wrap:wrap; align-items:flex-end;
+  justify-content:space-between; gap:20px;
+  margin-bottom:clamp(26px, 3.4vw, 46px);
+}
+.vy-head-row h2{ margin-top:14px; }
+
+.vy-rise{
+  opacity:.001; transform:translateY(20px);
+  transition:opacity .75s var(--vy-slow), transform .75s var(--vy-slow);
+  transition-delay:var(--vy-delay, 0ms);
+}
+.vy-rise.is-seen{ opacity:1; transform:none; }
+
+/* ─────────── Шапка ─────────── */
+.vy-head{
+  position:fixed; inset:0 0 auto 0; z-index:60;
+  display:flex; align-items:center; gap:clamp(12px, 2.4vw, 34px);
+  padding:16px var(--vy-gut);
+  border-bottom:1px solid transparent;
+  transition:padding .4s var(--vy-ease), background .4s var(--vy-ease),
+             backdrop-filter .4s var(--vy-ease), border-color .4s var(--vy-ease);
+}
+.vy-head.is-stuck{
+  padding:10px var(--vy-gut);
+  background:rgba(10, 17, 25, .82);
+  backdrop-filter:blur(16px) saturate(1.25);
+  -webkit-backdrop-filter:blur(16px) saturate(1.25);
+  border-bottom-color:var(--vy-line-dark);
+}
+.vy-logo{ flex:0 0 auto; display:flex; flex-direction:column; gap:1px; line-height:1; }
+.vy-logo b{
+  font-family:var(--vy-serif); font-weight:500;
+  font-size:clamp(1.2rem, 1.7vw, 1.55rem);
+  color:var(--vy-cream);
+}
+.vy-logo b i{ font-style:italic; color:var(--vy-gold-lift); }
+.vy-logo span{
+  font-size:.54rem; letter-spacing:.3em; text-transform:uppercase;
+  color:var(--vy-gold);
+}
+.vy-nav{ display:flex; align-items:center; gap:clamp(10px, 1.5vw, 26px); margin-inline:auto; }
+.vy-nav a{
+  position:relative; font-size:.82rem; letter-spacing:.06em;
+  color:rgba(242, 237, 227, .76); padding:6px 0; white-space:nowrap;
+  transition:color .3s var(--vy-ease);
+}
+.vy-nav a::after{
+  content:""; position:absolute; left:0; bottom:0; width:100%; height:1px;
+  background:var(--vy-neon); transform:scaleX(0); transform-origin:right;
+  transition:transform .4s var(--vy-ease); box-shadow:0 0 10px var(--vy-neon-glow);
+}
+.vy-nav a:hover{ color:var(--vy-cream); }
+.vy-nav a:hover::after, .vy-nav a.is-here::after{ transform:scaleX(1); transform-origin:left; }
+.vy-nav a.is-here{ color:var(--vy-gold-lift); }
+.vy-head-side{ display:flex; align-items:center; gap:12px; flex:0 0 auto; }
+
+.vy-btn{
+  --vy-btn-fg:var(--vy-ink); --vy-btn-bg:var(--vy-gold);
+  position:relative; display:inline-flex; align-items:center; justify-content:center;
+  gap:9px; padding:13px 26px; border-radius:999px;
+  background:var(--vy-btn-bg); color:var(--vy-btn-fg);
+  font-size:.75rem; font-weight:500; letter-spacing:.13em; text-transform:uppercase;
+  white-space:nowrap; overflow:hidden;
+  transition:transform .35s var(--vy-ease), box-shadow .35s var(--vy-ease);
+  will-change:transform;
+}
+.vy-btn::after{
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(110deg, transparent 20%, rgba(255,255,255,.4) 50%, transparent 80%);
+  transform:translateX(-120%); transition:transform .75s var(--vy-ease);
+}
+.vy-btn:hover{ box-shadow:0 12px 30px rgba(199, 164, 106, .26); }
+.vy-btn:hover::after{ transform:translateX(120%); }
+.vy-btn--ghost{ --vy-btn-bg:transparent; --vy-btn-fg:var(--vy-cream); border:1px solid var(--vy-line-gold); }
+.vy-btn--ghost:hover{ background:rgba(216,198,165,.08); box-shadow:none; }
+.vy-btn--neon{ --vy-btn-bg:var(--vy-neon); --vy-btn-fg:#FFF4F2; }
+.vy-btn--neon:hover{ box-shadow:0 12px 30px var(--vy-neon-glow); }
+.vy-btn--dark{ --vy-btn-bg:var(--vy-ink); --vy-btn-fg:var(--vy-cream); }
+
+.vy-burger{
+  display:none; width:40px; height:40px; flex:0 0 auto;
+  border:1px solid var(--vy-line-dark); border-radius:50%; position:relative;
+}
+.vy-burger span{
+  position:absolute; left:11px; width:17px; height:1.4px; background:var(--vy-cream);
+  transition:transform .4s var(--vy-ease);
+}
+.vy-burger span:nth-child(1){ top:16px; }
+.vy-burger span:nth-child(2){ top:22px; }
+.vy-burger.is-open span:nth-child(1){ transform:translateY(3px) rotate(45deg); }
+.vy-burger.is-open span:nth-child(2){ transform:translateY(-3px) rotate(-45deg); }
+
+.vy-progress{
+  position:fixed; top:0; left:0; height:2px; width:100%;
+  transform:scaleX(0); transform-origin:left;
+  background:linear-gradient(90deg, var(--vy-gold), var(--vy-neon));
+  z-index:70; pointer-events:none;
+}
+
+/* ─────────── Сніжинка-перемикач ─────────── */
+#vy-snow{
+  position:fixed; inset:0; z-index:40; pointer-events:none;
+  opacity:0; transition:opacity .9s ease;
+}
+#vy-snow.is-on{ opacity:1; }
+.vy-flake{
+  position:fixed; left:clamp(14px, 2vw, 28px); bottom:clamp(14px, 2vw, 28px);
+  z-index:58; width:52px; height:52px; border-radius:50%;
+  display:grid; place-items:center;
+  border:1px solid var(--vy-line-dark);
+  background:rgba(10, 17, 25, .66);
+  backdrop-filter:blur(10px);
+  color:rgba(242, 237, 227, .5);
+  font-size:1.25rem; line-height:1;
+  transition:color .35s, border-color .35s, transform .35s var(--vy-ease), box-shadow .35s;
+}
+.vy-flake:hover{ transform:scale(1.08); border-color:var(--vy-sand); }
+.vy-flake[aria-pressed="true"]{
+  color:var(--vy-cream); border-color:rgba(242,237,227,.5);
+  box-shadow:0 0 24px rgba(242, 237, 227, .22);
+}
+.vy-flake[aria-pressed="true"] span{ animation:vy-spin 9s linear infinite; }
+.vy-flake span{ display:block; }
+@keyframes vy-spin{ to{ transform:rotate(360deg); } }
+
+/* ============================================================
+   ПЕРШИЙ ЕКРАН З ВІДЕО
+   ============================================================ */
+.vy-hero{
+  position:relative;
+  min-height:min(94vh, 940px);
+  display:flex; align-items:flex-end;
+  padding:120px var(--vy-gut) clamp(34px, 4vw, 60px);
+  overflow:hidden; isolation:isolate;
+}
+.vy-hero-media{ position:absolute; inset:0; z-index:-2; }
+.vy-hero-media video,
+.vy-hero-media img{
+  width:100%; height:100%; object-fit:cover; object-position:50% 45%;
+  transform:scale(1.06);
+  animation:vy-cinema 16s ease-in-out infinite alternate;
+}
+@keyframes vy-cinema{ to{ transform:scale(1.14); } }
+.vy-hero::before{
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:
+    linear-gradient(to top, var(--vy-ink) 1%, rgba(10,17,25,.88) 26%, rgba(10,17,25,.42) 58%, rgba(10,17,25,.62) 100%),
+    radial-gradient(80% 55% at 50% 12%, rgba(232,55,74,.16), transparent 72%);
+}
+/* Зерно поверх відео — ховає м'якість стисненого кадру */
+.vy-hero::after{
+  content:""; position:absolute; inset:0; z-index:-1;
+  background-image:var(--vy-grain); opacity:.3; mix-blend-mode:overlay;
+  pointer-events:none;
+}
+.vy-hero-in{ position:relative; width:100%; max-width:1280px; margin-inline:auto; }
+.vy-hero h1{ margin:14px 0 0; letter-spacing:-.018em; }
+.vy-hero h1 .vy-ch{
+  display:inline-block; opacity:0; transform:translateY(.4em) rotate(2deg);
+  animation:vy-letter .9s var(--vy-slow) forwards;
+}
+@keyframes vy-letter{ to{ opacity:1; transform:none; } }
+.vy-hero h1 em{ font-style:italic; color:var(--vy-gold-lift); }
+.vy-hero-sub{ margin-top:16px; max-width:40ch; color:rgba(242, 237, 227, .88); }
+.vy-hero-acts{ margin-top:clamp(22px, 2.6vw, 34px); display:flex; flex-wrap:wrap; gap:12px; }
+
+/* Рядок фактів під кнопками — перший екран не має бути порожнім */
+.vy-hero-facts{
+  margin-top:clamp(26px, 3.4vw, 46px);
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(150px, 1fr));
+  gap:1px;
+  background:var(--vy-line-dark);
+  border:1px solid var(--vy-line-dark);
+  border-radius:4px;
+  overflow:hidden;
+  max-width:900px;
+}
+.vy-hero-facts div{
+  background:rgba(10, 17, 25, .52);
+  backdrop-filter:blur(8px);
+  padding:14px 18px;
+}
+.vy-hero-facts b{
+  display:block; font-family:var(--vy-serif); font-weight:500;
+  font-size:1.15rem; color:var(--vy-gold-lift); line-height:1.2;
+}
+.vy-hero-facts span{
+  display:block; margin-top:4px;
+  font-size:.66rem; letter-spacing:.17em; text-transform:uppercase;
+  color:rgba(242, 237, 227, .6);
+}
+
+/* ─────────── Рухомий рядок ─────────── */
+.vy-ticker{
+  background:var(--vy-graphite);
+  border-block:1px solid var(--vy-line-gold);
+  overflow:hidden;
+  padding:13px 0;
+}
+.vy-ticker-run{
+  display:flex; width:max-content;
+  animation:vy-run 34s linear infinite;
+}
+.vy-ticker:hover .vy-ticker-run{ animation-play-state:paused; }
+@keyframes vy-run{ to{ transform:translateX(-50%); } }
+.vy-ticker b{
+  font-family:var(--vy-serif); font-weight:400;
+  font-size:clamp(1.05rem, 1.5vw, 1.4rem);
+  color:var(--vy-cream);
+  padding:0 clamp(18px, 2.4vw, 34px);
+  display:flex; align-items:center; gap:clamp(18px, 2.4vw, 34px);
+  white-space:nowrap;
+}
+.vy-ticker b::after{
+  content:""; width:5px; height:5px; border-radius:50%;
+  background:var(--vy-neon); box-shadow:0 0 8px var(--vy-neon-glow);
+}
+
+/* ============================================================
+   ПРО ЗАКЛАД
+   ============================================================ */
+.vy-about{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.08fr); gap:clamp(26px, 4vw, 66px); align-items:center; }
+.vy-about h2{ margin-top:14px; }
+.vy-about-text{ margin-top:20px; display:flex; flex-direction:column; gap:14px; max-width:54ch; }
+.vy-about-text p{ color:var(--vy-mute-light); }
+.vy-about-text p:first-child{ color:var(--vy-ink); font-size:1.06rem; }
+/* Колаж із чотирьох знімків — щільно, без повітря між ними */
+.vy-collage{
+  display:grid;
+  grid-template-columns:repeat(2, 1fr);
+  grid-auto-rows:1fr;
+  gap:8px;
+}
+.vy-collage figure{ overflow:hidden; border-radius:3px; aspect-ratio:1; }
+.vy-collage figure:first-child{ grid-row:span 2; aspect-ratio:auto; }
+.vy-collage img{ width:100%; height:100%; object-fit:cover; transition:transform 1.1s var(--vy-slow); }
+.vy-collage figure:hover img{ transform:scale(1.06); }
+
+.vy-facts{
+  margin-top:clamp(32px, 4vw, 54px);
+  display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr));
+  gap:1px; background:var(--vy-line-light);
+  border:1px solid var(--vy-line-light); border-radius:4px; overflow:hidden;
+}
+.vy-fact{ background:var(--vy-paper); padding:20px clamp(16px, 2vw, 24px); }
+.vy-fact dt{ font-family:var(--vy-serif); font-size:clamp(1.5rem, 2.2vw, 2rem); color:var(--vy-ink); line-height:1; }
+.vy-fact dd{ margin:8px 0 0; font-size:.74rem; letter-spacing:.14em; text-transform:uppercase; color:var(--vy-mute-light); }
+
+/* ============================================================
+   ОДНАКОВІ ПЛИТКИ — галерея і будь-яка сітка знімків
+   ============================================================ */
+.vy-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(min(100%, 232px), 1fr));
+  gap:clamp(8px, 1vw, 14px);
+}
+.vy-tile{
+  position:relative; width:100%; aspect-ratio:1;
+  overflow:hidden; border-radius:3px; background:var(--vy-ink-2);
+  cursor:pointer;
+}
+.vy-tile img{
+  width:100%; height:100%; object-fit:cover;
+  transition:transform 1.1s var(--vy-slow), filter .5s var(--vy-ease);
+  filter:brightness(.95);
+}
+.vy-tile:hover img{ transform:scale(1.07); filter:brightness(1.04); }
+.vy-tile::after{
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(to top, rgba(10,17,25,.9) 0%, rgba(10,17,25,.1) 48%, transparent 70%);
+  opacity:.5; transition:opacity .45s var(--vy-ease);
+}
+.vy-tile:hover::after{ opacity:.95; }
+.vy-tile-cap{
+  position:absolute; left:0; right:0; bottom:0; z-index:2;
+  padding:clamp(12px, 1.4vw, 18px);
+  transform:translateY(10px); opacity:0;
+  transition:transform .45s var(--vy-slow), opacity .45s var(--vy-ease);
+}
+.vy-tile:hover .vy-tile-cap, .vy-tile:focus-visible .vy-tile-cap{ transform:none; opacity:1; }
+.vy-tile-cap b{
+  display:block; font-family:var(--vy-serif); font-weight:400;
+  font-size:clamp(1rem, 1.3vw, 1.2rem); color:var(--vy-cream);
+}
+.vy-tile-cap span{
+  display:block; margin-top:3px;
+  font-size:.62rem; letter-spacing:.18em; text-transform:uppercase; color:var(--vy-gold);
+}
+.vy-tile.is-hidden{ display:none; }
+
+.vy-filters{ display:flex; flex-wrap:wrap; gap:7px; }
+.vy-filters button{
+  padding:8px 16px; border:1px solid var(--vy-line-dark); border-radius:999px;
+  font-size:.72rem; letter-spacing:.09em; text-transform:uppercase;
+  color:rgba(242, 237, 227, .72); transition:all .3s var(--vy-ease);
+}
+.vy-filters button:hover{ color:var(--vy-cream); border-color:var(--vy-sand); }
+.vy-filters button.is-on{ background:var(--vy-gold); border-color:var(--vy-gold); color:var(--vy-ink); }
+.vy-sect--light .vy-filters button{ border-color:var(--vy-line-light); color:var(--vy-mute-light); }
+.vy-sect--light .vy-filters button:hover{ color:var(--vy-ink); border-color:var(--vy-ink); }
+.vy-sect--light .vy-filters button.is-on{ background:var(--vy-ink); border-color:var(--vy-ink); color:var(--vy-cream); }
+
+/* Повноекранний перегляд */
+.vy-light{
+  position:fixed; inset:0; z-index:90; display:grid; place-items:center;
+  padding:clamp(14px, 3vw, 46px);
+  background:rgba(6, 10, 16, .95); backdrop-filter:blur(12px);
+  opacity:0; visibility:hidden;
+  transition:opacity .45s var(--vy-ease), visibility .45s;
+}
+.vy-light.is-open{ opacity:1; visibility:visible; }
+.vy-light figure{
+  max-width:min(1060px, 100%); max-height:100%;
+  display:flex; flex-direction:column; gap:14px;
+  transform:scale(.96); transition:transform .5s var(--vy-slow);
+}
+.vy-light.is-open figure{ transform:none; }
+.vy-light img{ max-height:76vh; width:auto; margin-inline:auto; border-radius:3px; object-fit:contain; }
+.vy-light figcaption{
+  display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between;
+  gap:10px; color:var(--vy-cream); font-family:var(--vy-serif); font-size:1.2rem;
+}
+.vy-light figcaption em{
+  font-family:var(--vy-sans); font-style:normal; font-size:.66rem;
+  letter-spacing:.18em; text-transform:uppercase; color:var(--vy-gold);
+}
+.vy-light-nav{
+  position:absolute; top:50%; transform:translateY(-50%);
+  width:50px; height:50px; border:1px solid var(--vy-line-dark); border-radius:50%;
+  display:grid; place-items:center; color:var(--vy-cream); font-size:1.15rem;
+  background:rgba(10,17,25,.5); transition:border-color .3s, background .3s;
+}
+.vy-light-nav:hover{ border-color:var(--vy-sand); background:rgba(216,198,165,.12); }
+.vy-light-prev{ left:clamp(8px, 1.6vw, 28px); }
+.vy-light-next{ right:clamp(8px, 1.6vw, 28px); }
+.vy-light-close{
+  position:absolute; top:clamp(12px, 2vw, 28px); right:clamp(12px, 2vw, 28px);
+  width:46px; height:46px; border:1px solid var(--vy-line-dark); border-radius:50%;
+  color:var(--vy-cream); transition:border-color .3s, transform .3s;
+}
+.vy-light-close:hover{ border-color:var(--vy-neon); transform:rotate(90deg); }
+
+/* ============================================================
+   ВІДЕО: самі стартують, крутяться по колу, без кнопок
+   ============================================================ */
+.vy-reels{ display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap:clamp(10px, 1.2vw, 18px); }
+.vy-reel{
+  position:relative; margin:0; overflow:hidden; border-radius:4px;
+  aspect-ratio:9/14; background:var(--vy-ink-2);
+  border:1px solid var(--vy-line-dark);
+}
+.vy-reel video{ width:100%; height:100%; object-fit:cover; }
+.vy-reel figcaption{
+  position:absolute; left:0; right:0; bottom:0; z-index:2;
+  padding:clamp(14px, 1.6vw, 22px);
+  background:linear-gradient(to top, rgba(10,17,25,.92), transparent);
+}
+.vy-reel figcaption b{
+  display:block; font-family:var(--vy-serif); font-weight:400;
+  font-size:clamp(1.1rem, 1.5vw, 1.3rem); color:var(--vy-cream);
+}
+.vy-reel figcaption span{
+  display:block; margin-top:3px;
+  font-size:.62rem; letter-spacing:.2em; text-transform:uppercase; color:var(--vy-gold);
+}
+
+/* Широка відео-смуга між секціями */
+.vy-band{
+  position:relative; overflow:hidden; isolation:isolate;
+  min-height:clamp(300px, 46vw, 520px);
+  display:grid; place-items:center; text-align:center;
+  padding:clamp(48px, 7vw, 100px) var(--vy-gut);
+}
+.vy-band video{
+  position:absolute; inset:0; z-index:-2;
+  width:100%; height:100%; object-fit:cover;
+}
+.vy-band::before{
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:linear-gradient(to right, rgba(10,17,25,.9), rgba(10,17,25,.58) 50%, rgba(10,17,25,.9));
+}
+.vy-band::after{
+  content:""; position:absolute; inset:0; z-index:-1;
+  background-image:var(--vy-grain); opacity:.28; mix-blend-mode:overlay;
+}
+.vy-band blockquote{
+  margin:0; max-width:21ch;
+  font-family:var(--vy-serif); font-weight:300;
+  font-size:clamp(1.9rem, 4.4vw, 3.4rem); line-height:1.1;
+  color:var(--vy-cream);
+}
+.vy-band blockquote em{ font-style:italic; color:var(--vy-gold-lift); }
+.vy-band cite{
+  display:block; margin-top:18px; font-style:normal;
+  font-size:.66rem; letter-spacing:.24em; text-transform:uppercase; color:var(--vy-gold);
+}
+
+/* ============================================================
+   МЕНЮ
+   ============================================================ */
+.vy-menu{ display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap:clamp(14px, 1.6vw, 26px); }
+.vy-dish{
+  display:flex; flex-direction:column;
+  border:1px solid var(--vy-line-light); border-radius:4px; overflow:hidden;
+  background:#fff;
+  transition:transform .5s var(--vy-slow), box-shadow .5s var(--vy-ease), border-color .4s;
+}
+.vy-dish:hover{ transform:translateY(-5px); box-shadow:0 20px 44px rgba(20,22,26,.11); border-color:var(--vy-line-gold); }
+.vy-dish.is-hidden{ display:none; }
+.vy-dish-pic{ aspect-ratio:4/3; overflow:hidden; background:var(--vy-cream); }
+.vy-dish-pic img{ width:100%; height:100%; object-fit:cover; transition:transform 1.1s var(--vy-slow); }
+.vy-dish:hover .vy-dish-pic img{ transform:scale(1.05); }
+.vy-dish-body{ padding:clamp(16px, 1.8vw, 24px); display:flex; flex-direction:column; gap:9px; flex:1; }
+.vy-dish-body h3{ color:var(--vy-ink); }
+.vy-dish-body p{ color:var(--vy-mute-light); font-size:.92rem; }
+.vy-dish-kind{
+  margin-top:auto; padding-top:10px; border-top:1px solid var(--vy-line-light);
+  font-size:.64rem; letter-spacing:.2em; text-transform:uppercase; color:var(--vy-gold);
+}
+.vy-note{
+  margin-top:clamp(22px, 2.6vw, 34px);
+  display:flex; flex-wrap:wrap; align-items:center; gap:12px;
+  padding:16px 20px; border:1px dashed var(--vy-line-light); border-radius:4px;
+  font-size:.9rem; color:var(--vy-mute-light);
+}
+.vy-note b{ color:var(--vy-ink); font-weight:500; }
+
+/* ============================================================
+   СВЯТА Й БЕНКЕТИ
+   ============================================================ */
+.vy-occ{ display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 268px), 1fr)); gap:clamp(12px, 1.4vw, 20px); }
+.vy-occ-card{
+  position:relative; overflow:hidden; border-radius:4px;
+  aspect-ratio:3/4; display:flex; align-items:flex-end;
+  padding:clamp(18px, 2vw, 26px);
+  border:1px solid var(--vy-line-dark);
+}
+.vy-occ-card img{
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2;
+  transition:transform 1.2s var(--vy-slow);
+}
+.vy-occ-card::before{
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:linear-gradient(to top, rgba(10,17,25,.94) 4%, rgba(10,17,25,.4) 48%, rgba(10,17,25,.18));
+  transition:opacity .5s;
+}
+.vy-occ-card:hover img{ transform:scale(1.07); }
+.vy-occ-card > div{ position:relative; }
+.vy-occ-card h3{ color:var(--vy-cream); }
+.vy-occ-card p{ margin-top:7px; font-size:.88rem; color:rgba(242,237,227,.78); }
+.vy-occ-card span{
+  display:block; margin-bottom:9px;
+  font-size:.62rem; letter-spacing:.2em; text-transform:uppercase; color:var(--vy-gold);
+}
+
+/* ============================================================
+   КОНТАКТИ Й БРОНЬ
+   ============================================================ */
+.vy-contact{ display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap:1px; background:var(--vy-line-light); border:1px solid var(--vy-line-light); border-radius:4px; overflow:hidden; }
+.vy-contact > div{ background:var(--vy-paper); padding:clamp(20px, 2.2vw, 28px); }
+.vy-contact dt{ font-size:.64rem; letter-spacing:.2em; text-transform:uppercase; color:var(--vy-gold); }
+.vy-contact dd{ margin:10px 0 0; font-family:var(--vy-serif); font-size:clamp(1.15rem, 1.6vw, 1.45rem); color:var(--vy-ink); line-height:1.25; }
+.vy-contact dd small{ display:block; font-family:var(--vy-sans); font-size:.82rem; color:var(--vy-mute-light); margin-top:5px; }
+.vy-contact a:hover{ color:var(--vy-neon); }
+
+.vy-form{ display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 212px), 1fr)); gap:14px; }
+.vy-field{ display:flex; flex-direction:column; gap:7px; }
+.vy-field--wide{ grid-column:1 / -1; }
+.vy-field label{ font-size:.64rem; letter-spacing:.18em; text-transform:uppercase; color:var(--vy-gold); }
+.vy-field input, .vy-field select, .vy-field textarea{
+  font:inherit; font-size:.95rem; color:var(--vy-cream);
+  background:rgba(255,255,255,.035);
+  border:1px solid var(--vy-line-dark); border-radius:3px;
+  padding:12px 14px; width:100%;
+  transition:border-color .3s, background .3s;
+}
+.vy-field textarea{ resize:vertical; min-height:92px; }
+.vy-field input:focus, .vy-field select:focus, .vy-field textarea:focus{
+  outline:none; border-color:var(--vy-sand); background:rgba(255,255,255,.06);
+}
+.vy-field option{ background:var(--vy-ink-2); color:var(--vy-cream); }
+.vy-field.is-bad input, .vy-field.is-bad select{ border-color:var(--vy-neon); }
+.vy-field em{ font-style:normal; font-size:.74rem; color:var(--vy-neon); display:none; }
+.vy-field.is-bad em{ display:block; }
+.vy-form-foot{ grid-column:1 / -1; display:flex; flex-wrap:wrap; align-items:center; gap:16px; }
+.vy-form-foot p{ font-size:.8rem; color:var(--vy-mute-dark); max-width:42ch; }
+.vy-done{
+  display:none; padding:clamp(22px, 3vw, 36px);
+  border:1px solid var(--vy-line-gold); border-radius:4px;
+  background:rgba(199,164,106,.07);
+}
+.vy-done h3{ color:var(--vy-gold-lift); }
+.vy-done p{ margin-top:10px; color:rgba(242,237,227,.84); }
+.vy-done button{ margin-top:18px; font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; color:var(--vy-gold); border-bottom:1px solid currentColor; padding-bottom:2px; }
+form.is-sent{ display:none; }
+form.is-sent + .vy-done{ display:block; }
+
+.vy-map{
+  margin-top:clamp(22px, 3vw, 36px);
+  border:1px solid var(--vy-line-light); border-radius:4px; overflow:hidden;
+  aspect-ratio:21/8; min-height:240px; background:var(--vy-cream);
+}
+.vy-map iframe{ width:100%; height:100%; border:0; display:block; filter:grayscale(.3) contrast(1.04); }
+
+/* ============================================================
+   ПІДВАЛ
+   ============================================================ */
+.vy-end{
+  padding:clamp(66px, 9vw, 120px) var(--vy-gut);
+  text-align:center; background:var(--vy-ink-2); position:relative; overflow:hidden;
+}
+.vy-end::before{
+  content:""; position:absolute; inset:0;
+  background:radial-gradient(60% 70% at 50% 110%, rgba(232,55,74,.14), transparent 70%);
+}
+.vy-end > *{ position:relative; }
+.vy-end p{ margin-top:16px; color:rgba(242,237,227,.7); }
+.vy-end .vy-btn{ margin-top:clamp(22px, 2.6vw, 32px); }
+.vy-foot{
+  padding:26px var(--vy-gut); background:var(--vy-graphite);
+  border-top:1px solid var(--vy-line-dark);
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px;
+  font-size:.76rem; color:var(--vy-mute-dark);
+}
+.vy-foot a:hover{ color:var(--vy-gold-lift); }
+.vy-socials{ display:flex; flex-wrap:wrap; gap:10px; }
+.vy-socials a{
+  display:inline-flex; align-items:center; gap:8px;
+  padding:9px 16px; border:1px solid var(--vy-line-dark); border-radius:999px;
+  font-size:.72rem; letter-spacing:.1em;
+  transition:border-color .3s, color .3s, background .3s;
+}
+.vy-socials a:hover{ border-color:var(--vy-gold); color:var(--vy-gold-lift); background:rgba(199,164,106,.07); }
+
+.vy-toast{
+  position:fixed; left:50%; bottom:26px; transform:translate(-50%, 120%);
+  z-index:95; padding:13px 24px; border-radius:999px;
+  background:var(--vy-ink-2); border:1px solid var(--vy-line-gold);
+  color:var(--vy-cream); font-size:.84rem; box-shadow:0 18px 40px rgba(0,0,0,.42);
+  transition:transform .55s var(--vy-slow);
+}
+.vy-toast.is-up{ transform:translate(-50%, 0); }
+
+/* ============================================================
+   АДАПТИВ
+   ============================================================ */
+@media (max-width:1080px){
+  .vy-about{ grid-template-columns:1fr; }
+  .vy-nav{ gap:12px; }
+  .vy-nav a{ font-size:.76rem; }
+}
+@media (max-width:900px){
+  .vy-burger{ display:block; }
+  .vy-nav{
+    position:fixed; inset:0; z-index:-1;
+    flex-direction:column; justify-content:center; gap:22px;
+    background:rgba(10,17,25,.97); backdrop-filter:blur(18px);
+    opacity:0; visibility:hidden; transition:opacity .45s var(--vy-ease), visibility .45s;
+  }
+  .vy-nav.is-open{ opacity:1; visibility:visible; }
+  .vy-nav a{ font-size:1.4rem; font-family:var(--vy-serif); }
+  .vy-head-side .vy-btn{ padding:11px 18px; font-size:.68rem; }
+}
+@media (max-width:640px){
+  .vy-hero{ min-height:88vh; padding-top:104px; }
+  .vy-collage figure:first-child{ grid-row:auto; aspect-ratio:1; }
+  .vy-band blockquote{ max-width:100%; }
+  .vy-light img{ max-height:64vh; }
+  .vy-light-nav{ width:42px; height:42px; }
+}
+@media (prefers-reduced-motion:reduce){
+  html{ scroll-behavior:auto; }
+  *,*::before,*::after{
+    animation-duration:.01ms !important; animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+  }
+  .vy-rise{ opacity:1 !important; transform:none !important; }
+  .vy-hero h1 .vy-ch{ opacity:1; transform:none; }
+}
+
+.vy-sr{
+  position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+  overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0;
+}

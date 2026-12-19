@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Свята й бенкети — ресторан «Віктор і Я»</title>
+<meta name="description" content="Весілля, дні народження, дівич-вечори, дитячі свята й корпоративи у бенкетних залах ресторану «Віктор і Я».">
+<meta name="theme-color" content="#0A1119">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Commissioner:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="vy-progress" aria-hidden="true"></div>
+<canvas id="vy-snow" aria-hidden="true"></canvas>
+
+<header class="vy-head">
+  <a class="vy-logo" href="index.html" aria-label="Віктор і Я — на головну">
+    <b>Віктор <i>і</i> Я</b>
+    <span>Ресторан • Караоке</span>
+  </a>
+
+  <nav class="vy-nav" id="vyNav">
+    <a href="index.html">Головна</a>
+    <a href="menu.html">Меню</a>
+    <a href="gallery.html">Галерея</a>
+    <a href="events.html" class="is-here" aria-current="page">Свята</a>
+    <a href="contacts.html">Контакти</a>
+  </nav>
+
+  <div class="vy-head-side">
+    <a class="vy-btn vy-btn--neon" href="tel:+380994496938">Подзвонити</a>
+    <button class="vy-burger" id="vyBurger" aria-label="Меню сайту" aria-expanded="false" aria-controls="vyNav">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<section class="vy-hero" style="min-height:min(62vh, 580px)">
+  <div class="vy-hero-media">
+    <img src="assets/img/bankett-rozhevyi.webp" alt="" aria-hidden="true" fetchpriority="high">
+  </div>
+  <div class="vy-hero-in">
+    <p class="vy-eyebrow">Бенкети</p>
+    <h1 class="vy-h1">Свята під ключ</h1>
+    <p class="vy-hero-sub vy-lead">Зала перевдягається під привід: від тихої сімейної вечері до весілля на все товариство.</p>
+  </div>
+</section>
+<main>
+
+<section class="vy-sect vy-sect--light">
+  <div class="vy-wrap">
+    <div class="vy-head-row vy-rise">
+      <div>
+        <p class="vy-eyebrow">Приводи</p>
+        <h2 class="vy-h2">З чим до нас приходять</h2>
+      </div>
+      <a class="vy-btn vy-btn--dark" href="tel:+380994496938">Обговорити свято</a>
+    </div>
+
+    <div class="vy-occ vy-rise">
+      <article class="vy-occ-card">
+        <img src="assets/img/bankett-vesillya.webp" alt="Весільне оформлення зали" loading="lazy" decoding="async">
+        <div><span>велика зала</span><h3 class="vy-h3">Весілля</h3>
+          <p>Оформлення, довгий стіл, кухня на все товариство і місце для танців.</p></div>
+      </article>
+      <article class="vy-occ-card">
+        <img src="assets/img/bankett-velykyi.webp" alt="Довгий накритий стіл" loading="lazy" decoding="async">
+        <div><span>корпоратив</span><h3 class="vy-h3">Колективом</h3>
+          <p>Накриємо стіл на відділ чи на всю компанію — з караоке під кінець вечора.</p></div>
+      </article>
+      <article class="vy-occ-card">
+        <img src="assets/img/bankett-kulky.webp" alt="Стіл до дня народження" loading="lazy" decoding="async">
+        <div><span>будь-який вік</span><h3 class="vy-h3">День народження</h3>
+          <p>Кульки, торт, своя музика — від дитячого ранку до дорослого вечора.</p></div>
+      </article>
+      <article class="vy-occ-card">
+        <img src="assets/img/svyato-shary.webp" alt="Фотозона зі сферами" loading="lazy" decoding="async">
+        <div><span>дівич-бранч</span><h3 class="vy-h3">Дівич-вечір</h3>
+          <p>Пудрове оформлення, фуршет і фотозона, біля якої затримуються всі.</p></div>
+      </article>
+      <article class="vy-occ-card">
+        <img src="assets/img/vedmedyk.webp" alt="Ведмедик на дитячому святі" loading="lazy" decoding="async">
+        <div><span>для дітей</span><h3 class="vy-h3">Дитяче свято</h3>
+          <p>Дитяча подача, розваги й простір, де можна галасувати.</p></div>
+      </article>
+      <article class="vy-occ-card">
+        <img src="assets/img/yalynka.webp" alt="Ялинка у залі" loading="lazy" decoding="async">
+        <div><span>грудень – січень</span><h3 class="vy-h3">Новий рік</h3>
+          <p>Зала під гірляндами, ялинка і святкове меню — місця розбирають заздалегідь.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="vy-band">
+  <video data-vy-film muted loop playsinline preload="none"
+         poster="assets/img/poster-zala.webp" aria-hidden="true">
+    <source src="assets/video/zala.mp4" type="video/mp4">
+  </video>
+  <div>
+    <blockquote>Зала, яку<br><em>перевдягають</em> під вас</blockquote>
+    <cite>оформлення бере на себе заклад</cite>
+  </div>
+</section>
+
+<section class="vy-sect vy-sect--deep" data-vy-group="gal">
+  <div class="vy-wrap">
+    <div class="vy-head-row vy-rise">
+      <div>
+        <p class="vy-eyebrow">Як це виглядало</p>
+        <h2 class="vy-h2">Свята, що вже відбулись</h2>
+      </div>
+    </div>
+    <div class="vy-grid vy-rise">
+
+      <figure class="vy-tile" tabindex="0" role="button" data-vy-tag="bankett"
+              data-vy-name="Бенкет у пудровому" data-vy-kind="бенкети" data-vy-full="assets/img/bankett-rozhevyi.webp">
+        <img src="assets/img/sq/bankett-rozhevyi.webp" alt="Бенкет у пудровому" loading="lazy" decoding="async" width="860" height="860">
+        <figcaption class="vy-tile-cap"><b>Бенкет у пудровому</b><span>бенкети</span></figcaption>
+      </figure>
+
+      <figure class="vy-tile" tabindex="0" role="button" data-vy-tag="bankett"
+              data-vy-name="Весільне оформлення" data-vy-kind="бенкети" data-vy-full="assets/img/bankett-vesillya.webp">
+        <img src="assets/img/sq/bankett-vesillya.webp" alt="Весільне оформлення" loading="lazy" decoding="async" width="860" height="860">
+        <figcaption class="vy-tile-cap"><b>Весільне оформлення</b><span>бенкети</span></figcaption>
+      </figure>
+
+      <figure class="vy-tile" tabindex="0" role="button" data-vy-tag="bankett"
+              data-vy-name="Довгий стіл на гостей" data-vy-kind="бенкети" data-vy-full="assets/img/bankett-velykyi.webp">
+        <img src="assets/img/sq/bankett-velykyi.webp" alt="Довгий стіл на гостей" loading="lazy" decoding="async" width="860" height="860">
+        <figcaption class="vy-tile-cap"><b>Довгий стіл на гостей</b><span>бенкети</span></figcaption>
+      </figure>
+
+      <figure class="vy-tile" tabindex="0" role="button" data-vy-tag="svyata"
+              data-vy-name="День народження" data-vy-kind="свята" data-vy-full="assets/img/bankett-kulky.webp">
+        <img src="assets/img/sq/bankett-kulky.webp" alt="День народження" loading="lazy" decoding="async" width="860" height="860">
+        <figcaption class="vy-tile-cap"><b>День народження</b><span>свята</span></figcaption>
+      </figure>
+
+      <figure class="vy-tile" tabindex="0" role="button" data-vy-tag="svyata"
+              data-vy-name="Фотозона зі сферами" data-vy-kind="свята" data-vy-full="assets/img/svyato-shary.webp">
+        <img src="assets/img/sq/svyato-shary.webp" alt="Фотозона зі сферами" loading="lazy" decoding="async" width="860" height="860">
+        <figcaption class="vy-tile-cap"><b>Фотозона зі сферами</b><span>свята</span></figcaption>
+      </figure>
+
+      <figure class="vy-tile" tabindex="0" role="button" data-vy-tag="svyata"
+              data-vy-name="Ялинка у залі" data-vy-kind="свята" data-vy-full="assets/img/yalynka.webp">
+        <img src="assets/img/sq/yalynka.webp" alt="Ялинка у залі" loading="lazy" decoding="async" width="860" height="860">
+        <figcaption class="vy-tile-cap"><b>Ялинка у залі</b><span>свята</span></figcaption>
+      </figure>
+
+      <figure class="vy-tile" tabindex="0" role="button" data-vy-tag="interier"
+              data-vy-name="Святкова зала" data-vy-kind="інтер'єр" data-vy-full="assets/img/zala-yalynka.webp">
+        <img src="assets/img/sq/zala-yalynka.webp" alt="Святкова зала" loading="lazy" decoding="async" width="860" height="860">
+        <figcaption class="vy-tile-cap"><b>Святкова зала</b><span>інтер'єр</span></figcaption>
+      </figure>
+
+      <figure class="vy-tile" tabindex="0" role="button" data-vy-tag="detali"
+              data-vy-name="Деталі оформлення" data-vy-kind="деталі" data-vy-full="assets/img/dekor.webp">
+        <img src="assets/img/sq/dekor.webp" alt="Деталі оформлення" loading="lazy" decoding="async" width="860" height="860">
+        <figcaption class="vy-tile-cap"><b>Деталі оформлення</b><span>деталі</span></figcaption>
+      </figure>
+
+      <figure class="vy-tile" tabindex="0" role="button" data-vy-tag="detali"
+              data-vy-name="Квіти у залі" data-vy-kind="деталі" data-vy-full="assets/img/kvity.webp">
+        <img src="assets/img/sq/kvity.webp" alt="Квіти у залі" loading="lazy" decoding="async" width="860" height="860">
+        <figcaption class="vy-tile-cap"><b>Квіти у залі</b><span>деталі</span></figcaption>
+      </figure>
+
+      <figure class="vy-tile" tabindex="0" role="button" data-vy-tag="detali"
+              data-vy-name="Стіл перед гостями" data-vy-kind="деталі" data-vy-full="assets/img/stil.webp">
+        <img src="assets/img/sq/stil.webp" alt="Стіл перед гостями" loading="lazy" decoding="async" width="860" height="860">
+        <figcaption class="vy-tile-cap"><b>Стіл перед гостями</b><span>деталі</span></figcaption>
+      </figure>
+
+      <figure class="vy-tile" tabindex="0" role="button" data-vy-tag="dity"
+              data-vy-name="Дитяча подача" data-vy-kind="діти" data-vy-full="assets/img/dytyache.webp">
+        <img src="assets/img/sq/dytyache.webp" alt="Дитяча подача" loading="lazy" decoding="async" width="860" height="860">
+        <figcaption class="vy-tile-cap"><b>Дитяча подача</b><span>діти</span></figcaption>
+      </figure>
+
+      <figure class="vy-tile" tabindex="0" role="button" data-vy-tag="dity"
+              data-vy-name="Ведмедик на святі" data-vy-kind="діти" data-vy-full="assets/img/vedmedyk.webp">
+        <img src="assets/img/sq/vedmedyk.webp" alt="Ведмедик на святі" loading="lazy" decoding="async" width="860" height="860">
+        <figcaption class="vy-tile-cap"><b>Ведмедик на святі</b><span>діти</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="vy-sect vy-sect--dark" id="bron">
+  <div class="vy-wrap">
+    <div class="vy-head-row vy-rise">
+      <div>
+        <p class="vy-eyebrow">Заявка</p>
+        <h2 class="vy-h2">Розкажіть про свято</h2>
+      </div>
+      <a class="vy-btn vy-btn--neon" href="tel:+380994496938">+380 99 449 69 38</a>
+    </div>
+    <div class="vy-rise">
+
+    <form class="vy-form" id="vyForm" novalidate>
+      <div class="vy-field">
+        <label for="vyName">Ім'я</label>
+        <input id="vyName" name="name" type="text" required autocomplete="name" placeholder="Як до вас звертатись">
+        <em>Напишіть, будь ласка, ім'я</em>
+      </div>
+      <div class="vy-field">
+        <label for="vyPhone">Телефон</label>
+        <input id="vyPhone" name="phone" type="tel" required autocomplete="tel" placeholder="+380 __ ___ __ __">
+        <em>Потрібен номер для підтвердження</em>
+      </div>
+      <div class="vy-field">
+        <label for="vyDate">Дата</label>
+        <input id="vyDate" name="date" type="date" required>
+        <em>Оберіть дату</em>
+      </div>
+      <div class="vy-field">
+        <label for="vyTime">Час</label>
+        <select id="vyTime" name="time">
+          <option>12:00</option>
+          <option>13:00</option>
+          <option>14:00</option>
+          <option>15:00</option>
+          <option>16:00</option>
+          <option>17:00</option>
+          <option>18:00</option>
+          <option selected>19:00</option>
+          <option>20:00</option>
+          <option>21:00</option>
+        </select>
+      </div>
+      <div class="vy-field">
+        <label for="vyGuests">Гостей</label>
+        <select id="vyGuests" name="guests">
+          <option>1</option>
+          <option selected>2</option>
+          <option>3</option>
+          <option>4</option>
+          <option>5</option>
+          <option>6</option>
+          <option>8</option>
+          <option>10</option>
+          <option>12</option>
+          <option>15+</option>
+        </select>
+      </div>
+      <div class="vy-field">
+        <label for="vyReason">Привід</label>
+        <select id="vyReason" name="reason">
+          <option>Вечеря</option>
+          <option>День народження</option>
+          <option>Бенкет</option>
+          <option>Бізнес-ланч</option>
+          <option>Сімейні вихідні</option>
+          <option>Караоке</option>
+        </select>
+      </div>
+      <div class="vy-field vy-field--wide">
+        <label for="vyNote">Побажання</label>
+        <textarea id="vyNote" name="note" placeholder="Столик біля вікна, дитячий стільчик, торт — напишіть, що врахувати"></textarea>
+      </div>
+      <div class="vy-form-foot">
+        <button class="vy-btn" type="submit">Надіслати заявку</button>
+        <p>Форма нічого не надсилає: сторінка працює без сервера. Щоб забронювати напевно — зателефонуйте.</p>
+      </div>
+    </form>
+
+    <div class="vy-done" id="vyDone">
+      <h3 class="vy-h3">Заявку складено</h3>
+      <p id="vyDoneLine"></p>
+      <p>Але надіслати її нікуди: це локальний макет. Наберіть <a href="tel:+380994496938">+380 99 449 69 38</a> — і столик ваш.</p>
+      <button type="button" id="vyAgain">Скласти ще раз</button>
+    </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div class="vy-light" id="vyLight" role="dialog" aria-modal="true" aria-label="Перегляд знімка">
+  <button class="vy-light-close" id="vyLightClose" aria-label="Закрити">✕</button>
+  <button class="vy-light-nav vy-light-prev" id="vyLightPrev" aria-label="Попередній">‹</button>
+  <button class="vy-light-nav vy-light-next" id="vyLightNext" aria-label="Наступний">›</button>
+  <figure>
+    <img id="vyLightImg" src="" alt="">
+    <figcaption><span id="vyLightCap"></span><em id="vyLightKind"></em></figcaption>
+  </figure>
+</div>
+
+<section class="vy-end">
+  <h2 class="vy-h1">Дата вільна?</h2>
+  <p class="vy-lead">Наберіть — перевіримо залу на ваш день.</p>
+  <a class="vy-btn" href="tel:+380994496938">+380 99 449 69 38</a>
+</section>
+
+<footer class="vy-foot">
+  <span>© Ресторан «Віктор і Я», вул. Грушевського, 5, Червоноград (Шептицький), 80109</span>
+  <div class="vy-socials">
+    <a href="https://www.instagram.com/viktor_i_ya_restaurant/" target="_blank" rel="noopener">Instagram</a>
+    <a href="tel:+380994496938">+380 99 449 69 38</a>
+    <a href="https://www.openstreetmap.org/node/4285239789" target="_blank" rel="noopener">Ми на карті</a>
+  </div>
+</footer>
+
+<div class="vy-toast" id="vyToast" role="status" aria-live="polite"></div>
+
+<button class="vy-flake" id="vySnowBtn" aria-pressed="true" title="Вимкнути сніг">
+  <span aria-hidden="true">❄</span>
+  <span class="vy-sr">Сніг</span>
+</button>
+<script src="js/app.js"></script>
+</body>
+</html>

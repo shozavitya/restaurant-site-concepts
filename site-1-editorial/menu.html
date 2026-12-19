@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Меню — ресторан «Віктор і Я»</title>
+<meta name="description" content="Авторське меню ресторану «Віктор і Я»: закуски, салати, гарячі страви, бар. Шоу-подача просто біля столу.">
+<meta name="theme-color" content="#0A1119">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Commissioner:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="vy-progress" aria-hidden="true"></div>
+<canvas id="vy-snow" aria-hidden="true"></canvas>
+
+<header class="vy-head">
+  <a class="vy-logo" href="index.html" aria-label="Віктор і Я — на головну">
+    <b>Віктор <i>і</i> Я</b>
+    <span>Ресторан • Караоке</span>
+  </a>
+
+  <nav class="vy-nav" id="vyNav">
+    <a href="index.html">Головна</a>
+    <a href="menu.html" class="is-here" aria-current="page">Меню</a>
+    <a href="gallery.html">Галерея</a>
+    <a href="events.html">Свята</a>
+    <a href="contacts.html">Контакти</a>
+  </nav>
+
+  <div class="vy-head-side">
+    <a class="vy-btn vy-btn--neon" href="tel:+380994496938">Подзвонити</a>
+    <button class="vy-burger" id="vyBurger" aria-label="Меню сайту" aria-expanded="false" aria-controls="vyNav">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<section class="vy-hero" style="min-height:min(62vh, 580px)">
+  <div class="vy-hero-media">
+    <img src="assets/img/burata.webp" alt="" aria-hidden="true" fetchpriority="high">
+  </div>
+  <div class="vy-hero-in">
+    <p class="vy-eyebrow">Кухня</p>
+    <h1 class="vy-h1">Меню</h1>
+    <p class="vy-hero-sub vy-lead">Авторські страви, шоу-подача і бар. Нижче — те, що ресторан показує сам: справжні страви з його кухні.</p>
+  </div>
+</section>
+<main>
+
+<section class="vy-sect vy-sect--light" data-vy-group="dish">
+  <div class="vy-wrap">
+    <div class="vy-head-row vy-rise">
+      <div>
+        <p class="vy-eyebrow">Що подаємо</p>
+        <h2 class="vy-h2">Обирайте категорію</h2>
+      </div>
+
+    <div class="vy-filters" data-vy-filter="dish">
+      <button type="button" data-vy-pick="*" class="is-on">Усе меню</button>
+      <button type="button" data-vy-pick="zakusky">Закуски</button>
+      <button type="button" data-vy-pick="salaty">Салати</button>
+      <button type="button" data-vy-pick="haryachi">Гарячі страви</button>
+      <button type="button" data-vy-pick="bar">Бар</button>
+    </div>
+    </div>
+
+    <div class="vy-menu vy-rise">
+
+      <article class="vy-dish" data-vy-tag="salaty">
+        <div class="vy-dish-pic">
+          <img src="assets/img/burata.webp" alt="Салат з буратою та хамоном" loading="lazy" decoding="async">
+        </div>
+        <div class="vy-dish-body">
+          <h3 class="vy-h3">Салат з буратою та хамоном</h3>
+          <p>Подається з в'яленими помідорами, міксом зелені та помідорами чері, томленими у спеціальному соусі.</p>
+          <div class="vy-dish-kind">салати</div>
+        </div>
+      </article>
+
+      <article class="vy-dish" data-vy-tag="haryachi">
+        <div class="vy-dish-pic">
+          <img src="assets/img/dorado.webp" alt="Дорадо" loading="lazy" decoding="async">
+        </div>
+        <div class="vy-dish-body">
+          <h3 class="vy-h3">Дорадо</h3>
+          <p>Ніжна всередині, з хрусткою скоринкою, ароматом лимона і трав. Тільки свіжі інгредієнти.</p>
+          <div class="vy-dish-kind">гарячі страви</div>
+        </div>
+      </article>
+
+      <article class="vy-dish" data-vy-tag="haryachi">
+        <div class="vy-dish-pic">
+          <img src="assets/img/vohon.webp" alt="Подача на вогні" loading="lazy" decoding="async">
+        </div>
+        <div class="vy-dish-body">
+          <h3 class="vy-h3">Подача на вогні</h3>
+          <p>Та сама шоу-подача: страву завершують просто перед вами, за столом.</p>
+          <div class="vy-dish-kind">гарячі страви</div>
+        </div>
+      </article>
+
+      <article class="vy-dish" data-vy-tag="haryachi">
+        <div class="vy-dish-pic">
+          <img src="assets/img/podacha.webp" alt="Авторська подача" loading="lazy" decoding="async">
+        </div>
+        <div class="vy-dish-body">
+          <h3 class="vy-h3">Авторська подача</h3>
+          <p>Кухня подає страву так, що її хочеться спершу сфотографувати.</p>
+          <div class="vy-dish-kind">гарячі страви</div>
+        </div>
+      </article>
+
+      <article class="vy-dish" data-vy-tag="zakusky">
+        <div class="vy-dish-pic">
+          <img src="assets/img/brusketty.webp" alt="Брускети-асорті" loading="lazy" decoding="async">
+        </div>
+        <div class="vy-dish-body">
+          <h3 class="vy-h3">Брускети-асорті</h3>
+          <p>Авокадо, хамон, лосось і паштет — чотири смаки на одній дошці.</p>
+          <div class="vy-dish-kind">закуски</div>
+        </div>
+      </article>
+
+      <article class="vy-dish" data-vy-tag="zakusky">
+        <div class="vy-dish-pic">
+          <img src="assets/img/ustrytsi.webp" alt="Устриці" loading="lazy" decoding="async">
+        </div>
+        <div class="vy-dish-body">
+          <h3 class="vy-h3">Устриці</h3>
+          <p>Подаються на льоду з лимоном.</p>
+          <div class="vy-dish-kind">закуски</div>
+        </div>
+      </article>
+
+      <article class="vy-dish" data-vy-tag="zakusky">
+        <div class="vy-dish-pic">
+          <img src="assets/img/kanape.webp" alt="Канапе до фуршету" loading="lazy" decoding="async">
+        </div>
+        <div class="vy-dish-body">
+          <h3 class="vy-h3">Канапе до фуршету</h3>
+          <p>Маленькі закуски на шпажках — для вітального столу та фуршетів.</p>
+          <div class="vy-dish-kind">закуски</div>
+        </div>
+      </article>
+
+      <article class="vy-dish" data-vy-tag="salaty">
+        <div class="vy-dish-pic">
+          <img src="assets/img/salat-tomaty.webp" alt="Салат із томатами та сиром" loading="lazy" decoding="async">
+        </div>
+        <div class="vy-dish-body">
+          <h3 class="vy-h3">Салат із томатами та сиром</h3>
+          <p>Свіжі томати, зелень і м'який сир під соусом.</p>
+          <div class="vy-dish-kind">салати</div>
+        </div>
+      </article>
+
+      <article class="vy-dish" data-vy-tag="salaty">
+        <div class="vy-dish-pic">
+          <img src="assets/img/salat-hrinky.webp" alt="Салат із грінками" loading="lazy" decoding="async">
+        </div>
+        <div class="vy-dish-body">
+          <h3 class="vy-h3">Салат із грінками</h3>
+          <p>Мікс зелені, овочі та хрусткі грінки.</p>
+          <div class="vy-dish-kind">салати</div>
+        </div>
+      </article>
+
+      <article class="vy-dish" data-vy-tag="bar">
+        <div class="vy-dish-pic">
+          <img src="assets/img/mohito.webp" alt="Мохіто" loading="lazy" decoding="async">
+        </div>
+        <div class="vy-dish-body">
+          <h3 class="vy-h3">Мохіто</h3>
+          <p>Ковток літа у кожному келиху — м'ята, лайм, лід.</p>
+          <div class="vy-dish-kind">бар</div>
+        </div>
+      </article>
+
+      <article class="vy-dish" data-vy-tag="bar">
+        <div class="vy-dish-pic">
+          <img src="assets/img/aperol.webp" alt="Аперитив" loading="lazy" decoding="async">
+        </div>
+        <div class="vy-dish-body">
+          <h3 class="vy-h3">Аперитив</h3>
+          <p>Класичний аперитив із цитрусом — до початку вечері.</p>
+          <div class="vy-dish-kind">бар</div>
+        </div>
+      </article>
+
+      <article class="vy-dish" data-vy-tag="bar">
+        <div class="vy-dish-pic">
+          <img src="assets/img/vyno.webp" alt="Келих вина" loading="lazy" decoding="async">
+        </div>
+        <div class="vy-dish-body">
+          <h3 class="vy-h3">Келих вина</h3>
+          <p>Карта вин — до страв або просто до вечора.</p>
+          <div class="vy-dish-kind">бар</div>
+        </div>
+      </article>
+    </div>
+
+    <div class="vy-note vy-rise">
+      <b>Ціни й повний перелік</b>
+      <span>— за телефоном <a href="tel:+380994496938">+380 99 449 69 38</a> або в закладі. Тут показано частину меню, яку ресторан публікує сам.</span>
+    </div>
+  </div>
+</section>
+
+<section class="vy-band">
+  <video data-vy-film muted loop playsinline preload="none"
+         poster="assets/img/poster-kuhnya.webp" aria-hidden="true">
+    <source src="assets/video/kuhnya.mp4" type="video/mp4">
+  </video>
+  <div>
+    <blockquote>Страва виходить<br><em>просто зі сковороди</em></blockquote>
+    <cite>кухня «Віктор і Я»</cite>
+  </div>
+</section>
+
+<section class="vy-sect vy-sect--dark">
+  <div class="vy-wrap">
+    <div class="vy-head-row vy-rise">
+      <div>
+        <p class="vy-eyebrow">Будні</p>
+        <h2 class="vy-h2">Бізнес-ланч</h2>
+      </div>
+    </div>
+    <div class="vy-about vy-rise">
+      <div>
+        <div class="vy-about-text">
+          <p style="color:var(--vy-cream)">У будні ресторан накриває бізнес-ланчі — швидко, без очікування й за окремим меню дня.</p>
+          <p style="color:var(--vy-mute-dark)">Склад і ціну дня підкажуть за телефоном: меню змінюється.</p>
+        </div>
+        <a class="vy-btn vy-btn--neon" href="tel:+380994496938" style="margin-top:22px">Дізнатись меню дня</a>
+      </div>
+      <div class="vy-collage">
+        <figure><img src="assets/img/zala-oficiant.webp" alt="Зала перед гостями" loading="lazy" decoding="async"></figure>
+        <figure><img src="assets/img/sq/salat-hrinky.webp" alt="Салат із грінками" loading="lazy" decoding="async"></figure>
+        <figure><img src="assets/img/sq/podacha.webp" alt="Авторська подача" loading="lazy" decoding="async"></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<section class="vy-end">
+  <h2 class="vy-h1">Столик на вечерю</h2>
+  <p class="vy-lead">Подзвоніть — підкажемо, що сьогодні найкраще вдалося кухні.</p>
+  <a class="vy-btn" href="tel:+380994496938">+380 99 449 69 38</a>
+</section>
+
+<footer class="vy-foot">
+  <span>© Ресторан «Віктор і Я», вул. Грушевського, 5, Червоноград (Шептицький), 80109</span>
+  <div class="vy-socials">
+    <a href="https://www.instagram.com/viktor_i_ya_restaurant/" target="_blank" rel="noopener">Instagram</a>
+    <a href="tel:+380994496938">+380 99 449 69 38</a>
+    <a href="https://www.openstreetmap.org/node/4285239789" target="_blank" rel="noopener">Ми на карті</a>
+  </div>
+</footer>
+
+<div class="vy-toast" id="vyToast" role="status" aria-live="polite"></div>
+
+<button class="vy-flake" id="vySnowBtn" aria-pressed="true" title="Вимкнути сніг">
+  <span aria-hidden="true">❄</span>
+  <span class="vy-sr">Сніг</span>
+</button>
+<script src="js/app.js"></script>
+</body>
+</html>

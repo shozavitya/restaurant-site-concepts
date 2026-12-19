@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Два сайти для одного ресторану</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --rs-coal:#0E0C0A; --rs-coal-2:#17130F;
+    --rs-milk:#F0EAE1; --rs-amber:#E6A96B;
+    --rs-mute:rgba(240,234,225,.56); --rs-line:rgba(240,234,225,.14);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--rs-coal); color:var(--rs-milk);
+    font:400 16px/1.65 "Manrope","Segoe UI",system-ui,sans-serif;
+    padding:clamp(28px,6vw,80px) clamp(20px,5vw,64px);
+    display:flex; flex-direction:column; gap:clamp(34px,5vw,58px);
+  }
+  .rs-head{max-width:62ch; display:flex; flex-direction:column; gap:14px}
+  .rs-eyebrow{
+    font-size:11px; letter-spacing:.22em; text-transform:uppercase;
+    color:var(--rs-amber); display:flex; align-items:center; gap:12px;
+  }
+  .rs-eyebrow::before{content:""; width:38px; height:1px; background:var(--rs-amber); opacity:.6}
+  h1{
+    font:400 clamp(30px,5.2vw,52px)/1.1 "Prata",Georgia,serif;
+    margin:0; text-wrap:balance;
+  }
+  .rs-sub{margin:0; color:var(--rs-mute); max-width:56ch}
+  .rs-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:clamp(16px,2.4vw,26px)}
+  .rs-card{
+    display:flex; flex-direction:column; gap:12px; text-decoration:none; color:inherit;
+    background:var(--rs-coal-2); border:1px solid var(--rs-line);
+    padding:clamp(22px,2.6vw,32px); border-radius:3px;
+    transition:border-color .35s cubic-bezier(.22,.61,.36,1), transform .35s cubic-bezier(.22,.61,.36,1);
+  }
+  .rs-card:hover,.rs-card:focus-visible{border-color:rgba(230,169,107,.5); transform:translateY(-3px)}
+  .rs-card:focus-visible{outline:2px solid var(--rs-amber); outline-offset:3px}
+  .rs-no{font-size:11px; letter-spacing:.2em; color:var(--rs-amber); text-transform:uppercase}
+  .rs-name{font:400 clamp(21px,2.4vw,27px)/1.2 "Prata",Georgia,serif; margin:0}
+  .rs-card p{margin:0; color:var(--rs-mute); font-size:15px}
+  .rs-meta{
+    margin-top:6px; padding-top:14px; border-top:1px solid var(--rs-line);
+    font-size:12.5px; letter-spacing:.04em; color:var(--rs-mute);
+  }
+  .rs-foot{
+    border-top:1px solid var(--rs-line); padding-top:22px;
+    display:flex; flex-wrap:wrap; gap:10px 26px; font-size:13.5px; color:var(--rs-mute);
+  }
+  .rs-foot a{color:var(--rs-amber); text-decoration:none; border-bottom:1px solid transparent}
+  .rs-foot a:hover,.rs-foot a:focus-visible{border-bottom-color:currentColor}
+  @media (prefers-reduced-motion:reduce){.rs-card{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="rs-head">
+  <span class="rs-eyebrow">Концепти</span>
+  <h1>Два сайти для одного ресторану</h1>
+  <p class="rs-sub">Один заклад, дві різні візуальні мови. Чистий HTML, CSS і JavaScript —
+    без фреймворків, без збірників, без сторонніх бібліотек у рантаймі.</p>
+</header>
+
+<main class="rs-grid">
+  <a class="rs-card" href="site-1-editorial/">
+    <span class="rs-no">Концепт 01</span>
+    <h2 class="rs-name">Editorial</h2>
+    <p>Світла друкарська подача. П'ять окремих сторінок, зібраних генератором зі спільних частин.</p>
+    <span class="rs-meta">5 сторінок · галерея з фільтрами · форма бронювання</span>
+  </a>
+  <a class="rs-card" href="site-2-evening/">
+    <span class="rs-no">Концепт 02</span>
+    <h2 class="rs-name">Evening</h2>
+    <p>Темний односторінковий. Чотири ролики йдуть окремими сценами між блоками, а не тлом.</p>
+    <span class="rs-meta">1 сторінка · відеосцени · повноекранна галерея</span>
+  </a>
+</main>
+
+<footer class="rs-foot">
+  <span>Заклад справжній: ресторан «Віктор і Я», Червоноград</span>
+  <a href="https://github.com/shozavitya/restaurant-site-concepts">Код на GitHub</a>
+</footer>
+
+</body>
+</html>
